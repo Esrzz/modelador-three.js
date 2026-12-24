@@ -1,0 +1,199 @@
+{
+ "formato": "taller3d",
+ "version": 1,
+ "nombre": "Caballero",
+ "uso": "Ejemplo: enemigo que patrulla",
+ "colision": "cápsula",
+ "notas": "Camina hasta ver al jugador y ataca con \"golpear\".",
+ "partes": [
+  {
+   "id": "a",
+   "tipo": "humano",
+   "nombre": "Caballero",
+   "params": {
+    "musculo": 0.6,
+    "hombros": 1.1,
+    "arriba": "armadura",
+    "cArriba": "#c4ccd2",
+    "gorro": "casco",
+    "cGorro": "#aeb8c0",
+    "capa": true,
+    "pies": "botas",
+    "cPies": "#5a6168",
+    "guantes": true,
+    "cGuantes": "#6b737a",
+    "cinto": true,
+    "cAbajo": "#3c3f47",
+    "barba": "corta",
+    "pose": "guardia",
+    "animacion": "caminar"
+   }
+  },
+  {
+   "id": "g",
+   "tipo": "grupo",
+   "nombre": "Espada",
+   "padre": "a",
+   "hueso": "manoD",
+   "pos": [
+    0,
+    -0.07,
+    -0.15
+   ],
+   "rot": [
+    1.5707963267948966,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "p0",
+   "padre": "g",
+   "tipo": "prisma",
+   "nombre": "Hoja",
+   "params": {
+    "puntas": 3,
+    "r1": 0.5,
+    "r2": 0.25,
+    "z": 0.012,
+    "bisel": 0.004
+   },
+   "pos": [
+    0,
+    0.62,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "esc": [
+    0.09,
+    1,
+    1
+   ],
+   "material": {
+    "color": "#d5dade",
+    "rugosidad": 0.22,
+    "metal": 1
+   }
+  },
+  {
+   "id": "p1",
+   "padre": "g",
+   "tipo": "caja",
+   "nombre": "Guarda",
+   "params": {
+    "x": 0.22,
+    "y": 0.035,
+    "z": 0.045,
+    "redondeo": 0.012
+   },
+   "pos": [
+    0,
+    0.27,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "esc": [
+    1,
+    1,
+    1
+   ],
+   "material": {
+    "color": "#e3ae3c",
+    "rugosidad": 0.25,
+    "metal": 1
+   }
+  },
+  {
+   "id": "p2",
+   "padre": "g",
+   "tipo": "cilindro",
+   "nombre": "Mango",
+   "params": {
+    "r1": 0.016,
+    "r2": 0.018,
+    "y": 0.2
+   },
+   "pos": [
+    0,
+    0.16,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "esc": [
+    1,
+    1,
+    1
+   ],
+   "material": {
+    "color": "#4a2c1a",
+    "rugosidad": 0.85,
+    "metal": 0,
+    "textura": "tela",
+    "repetir": 3
+   }
+  },
+  {
+   "id": "p3",
+   "padre": "g",
+   "tipo": "esfera",
+   "nombre": "Pomo",
+   "params": {
+    "r": 0.03
+   },
+   "pos": [
+    0,
+    0.045,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "esc": [
+    1,
+    1,
+    1
+   ],
+   "material": {
+    "color": "#e3ae3c",
+    "rugosidad": 0.25,
+    "metal": 1
+   }
+  },
+  {
+   "id": "p4",
+   "padre": "g",
+   "tipo": "punto",
+   "nombre": "agarre",
+   "params": {},
+   "pos": [
+    0,
+    0.16,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "esc": [
+    1,
+    1,
+    1
+   ]
+  }
+ ]
+}

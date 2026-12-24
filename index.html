@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taller 3D</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 28 10v12L16 29 4 22V10z' fill='%23e04a1f'/%3E%3Cpath d='M16 3 28 10 16 17 4 10z' fill='%23ff8a5c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/src/estilo.css">
+</head>
+<body>
+<header id="barra"></header>
+<aside id="izq" aria-label="Biblioteca y partes"></aside>
+<main id="vista"><canvas id="c" aria-label="Escena 3D"></canvas><div id="herr"></div><div id="cam"></div><div id="pincel" hidden></div><div id="aviso" role="status"></div></main>
+<aside id="der" aria-label="Propiedades"></aside>
+<dialog id="dlg"></dialog>
+<datalist id="paleta"></datalist>
+<input type="file" id="fJson" accept=".json,.glb" hidden><input type="file" id="fImg" accept="image/*" hidden><input type="file" id="fTex" accept="image/*" hidden>
+<script type="module" src="/src/editor/main.js"></script>
+</body>
+</html>
