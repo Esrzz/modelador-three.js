@@ -2,6 +2,7 @@
 // y su "rol" dice cómo se mueve. Con esto se arma cualquier bicho sin programar nada nuevo.
 import * as T from 'three'
 import { PI, mix, lim, ss, hyp, un, cut, normalEn, geoCampo, pesosDe, esqueleto, piel, rgb, mezcla, suelto } from './campo.js'
+import { expandir, animarPorRol } from './esqueleto.js'
 
 export const ROLES = ['cuerpo', 'cabeza', 'mandibula', 'pata', 'brazo', 'ala', 'cola', 'tentaculo', 'fija']
 const n = (k, et, def, min, max, g, paso = 0.01) => ({ k, et, def, min, max, paso, g })
@@ -12,7 +13,6 @@ export const PARAMS_CRIATURA = [
   { k: 'ojos', et: 'Ojos', def: [], ojos: true, g: 'Ojos' }, { k: 'iris', et: 'Iris', def: '#e0a51e', color: true, g: 'Ojos' }, { k: 'pupila', et: 'Pupila', def: 'redonda', op: ['redonda', 'vertical', 'sin pupila'], g: 'Ojos' },
   { k: 'animacion', et: 'Animación', def: 'quieto', op: ['ninguna', 'quieto', 'caminar', 'volar', 'nadar', 'atacar'], g: 'Movimiento' }, n('energia', 'Exageración', 1, 0.2, 2.5, 'Movimiento')
 ]
-const esp = (p) => [-p[0], p[1], p[2]]
 /** Distancia a un triángulo, para alas y aletas */
 function tri(x, y, z, A, B, C) {
   const s = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], d = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cr = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
@@ -26,14 +26,7 @@ const dist = (p, x, y, z) => {
   const dx = b[0] - a[0], dy = b[1] - a[1], dz = b[2] - a[2], X = x - a[0], Y = y - a[1], Z = z - a[2], t = lim((X * dx + Y * dy + Z * dz) / (dx * dx + dy * dy + dz * dz || 1e-9)), e = p.chato || [1, 1, 1], q = hyp((X - dx * t) / e[0], (Y - dy * t) / e[1], (Z - dz * t) / e[2]), r = mix(p.r0, p.r1 ?? p.r0, t)
   return (q - r) * Math.min(...e)
 }
-/** Duplica las piezas espejadas y les pone nombre: pata → pataI y pataD */
-export function expandir(piezas) {
-  const par = Object.fromEntries(piezas.map((p) => [p.n, p.espejo])), L = []
-  piezas.forEach((p, i) => { if (!p.espejo) L.push({ ...p, i, lado: 0, padre: p.padre && par[p.padre] !== undefined ? p.padre + (par[p.padre] ? 'I' : '') : null }); else for (const [S, q] of [['I', 1], ['D', -1]]) L.push({ ...p, i, lado: q, n: p.n + S, padre: p.padre && par[p.padre] !== undefined ? p.padre + (par[p.padre] ? S : '') : null, a: q > 0 ? p.a : esp(p.a), b: q > 0 ? p.b : esp(p.b), c: p.c && (q > 0 ? p.c : esp(p.c)) }) })
-  // los padres primero; si hay un círculo, se corta
-  const O = [], puesto = new Set(); while (O.length < L.length) { const antes = O.length; for (const p of L) if (!puesto.has(p.n) && (!p.padre || puesto.has(p.padre))) { O.push(p); puesto.add(p.n) } if (O.length === antes) { const p = L.find((q) => !puesto.has(q.n)); if (!p) break; p.padre = null } }
-  return O
-}
+export { expandir }
 
 export function crearCriatura(P, calidad = 1) {
   const L = expandir(P.piezas), solidas = L.filter((p) => !p.resta), restas = L.filter((p) => p.resta)
@@ -66,26 +59,6 @@ export function crearCriatura(P, calidad = 1) {
     const c = [q * o.p[0], o.p[1], o.p[2]]; for (let j = 0; j < 8; j++) { const N = normalEn(f, ...c, h), d = (f(...c) + o.r * 0.3) * 0.8; c[0] -= N.x * d; c[1] -= N.y * d; c[2] -= N.z * d } // se apoya solo sobre la piel
     e.name = 'ojo ' + i; e.position.set(c[0] - hu.a[0], c[1] - hu.a[1], c[2] - hu.a[2]); e.rotation.set(-(o.arriba || 0), q * (o.afuera ?? 0.35), 0); e.castShadow = true; E.B[hu.n].add(e)
   } })
-  /* movimiento: cada rol tiene el suyo, y las cadenas (cola, tentáculos) ondulan de a poco hacia la punta */
-  const pn = Object.fromEntries(solidas.map((p) => [p.n, p])), hondo = (p) => { let c = 0, q = pn[p.padre]; while (q && q.rol === p.rol) { c++; q = pn[q.padre] } return c }, info = solidas.map((p) => ({ p, s: p.lado || 1, d: hondo(p) }))
-  const raices = info.filter((o) => o.p.rol === 'pata' && !o.d), ordenZ = [...new Set(raices.map((o) => o.p.a[2].toFixed(3)))].sort((a, b) => b - a); for (const o of info) if (o.p.rol === 'pata') { let q = o.p; while (pn[q.padre]?.rol === 'pata') q = pn[q.padre]; o.fase = ((ordenZ.indexOf(q.a[2].toFixed(3)) + (q.lado < 0 ? 1 : 0)) % 2) * PI; let u = q; for (const w of solidas) if (w.rol === 'pata' && w.lado === q.lado && w.padre === u.n) u = w; o.insecto = Math.abs(u.b[0] - q.a[0]) > Math.abs(u.b[1] - q.a[1]) * 0.55 }
-  const e = P.energia, raizN = solidas.find((p) => !p.padre)?.n || solidas[0].n
-  const mover = (modo) => (t) => {
-    const w = t * 2 * PI, R = {}, andar = modo === 'caminar', vol = modo === 'volar', nad = modo === 'nadar', ata = modo === 'atacar' ? Math.sin(Math.min(1, t * 1.6) * PI) ** 2 : 0
-    for (const { p, s, d, fase, insecto } of info) {
-      let x = 0, y = 0, z = 0
-      if (p.rol === 'cola' || p.rol === 'tentaculo') { const a = (nad ? 0.22 : andar ? 0.15 : 0.09) * e, q = w - d * 0.8 + (p.a[0] + p.a[2]) * 5; y = a * Math.sin(q); x = p.rol === 'tentaculo' ? a * 0.8 * Math.cos(q) : 0.03 * Math.sin(q) }
-      if (p.rol === 'ala') { const a = (vol ? 0.75 : 0.07) * e; z = s * a * Math.sin(w - d * 0.9) * (d ? 0.7 : 1) }
-      if (p.rol === 'pata') { if (andar) { const q = w + fase; if (insecto) { y = d ? 0 : s * 0.32 * e * Math.sin(q); z = (d ? -0.5 : 1) * s * 0.28 * e * Math.max(0, Math.cos(q)) } else x = d ? 0.75 * e * Math.max(0, Math.cos(q)) * (d % 2 ? 1 : -0.8) : -0.5 * e * Math.sin(q) } else if (vol) x = d ? 0.5 : 0.7 }
-      if (p.rol === 'brazo') x = andar ? s * 0.3 * e * Math.sin(w) : -ata * (d ? 0.5 : 1.1) + 0.03 * Math.sin(w)
-      if (p.rol === 'cabeza') { x = 0.04 * e * Math.sin(w * (andar ? 2 : 1)) + ata * 0.35 * (d ? -0.5 : 1); y = andar || d ? 0 : 0.05 * Math.sin(w) }
-      if (p.rol === 'mandibula') x = 0.03 + 0.03 * Math.sin(w) + ata * 0.55
-      if (p.rol === 'cuerpo' && d) { x = 0.02 * Math.sin(w); if (nad || andar) y = 0.05 * e * Math.sin(w - d) }
-      if (x || y || z) R[p.n] = [x, y, z]
-    }
-    if (ata) R[raizN] = [(R[raizN]?.[0] || 0) + 0.18 * ata, 0, 0]
-    R.y = diag * (vol ? 0.035 * Math.sin(w + 2) : andar ? 0.006 * Math.sin(w * 2) : nad ? 0.01 * Math.sin(w) : 0.002 * Math.sin(w)); return R
-  }
   const raiz = new T.Group(); raiz.add(E.raiz); raiz.scale.setScalar(P.tamano)
-  return { ...E, raiz, base: raizN, medida: diag, poses: {}, anims: { quieto: { dur: 2.6, en: mover('quieto') }, caminar: { dur: 0.9, en: mover('caminar') }, volar: { dur: 0.7, en: mover('volar') }, nadar: { dur: 1.4, en: mover('nadar') }, atacar: { dur: 1.1, en: mover('atacar') } } }
+  return { ...E, raiz, poses: {}, ...animarPorRol(solidas, diag, P.energia) }
 }

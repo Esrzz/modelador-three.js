@@ -34,6 +34,7 @@ const POSES = {
   sentado: { musloI: [-1.5, 0, 0.1], musloD: [-1.5, 0, -0.1], piernaI: [1.5, 0, 0], piernaD: [1.5, 0, 0], brazoI: [-0.5, 0, -0.3], brazoD: [-0.5, 0, 0.3], antebrazoI: [-0.9, 0, 0], antebrazoD: [-0.9, 0, 0] },
   caminando: { musloI: [-0.5, 0, 0], piernaI: [0.15, 0, 0], musloD: [0.4, 0, 0], piernaD: [0.5, 0, 0], brazoI: [0.45, 0, -0.28], brazoD: [-0.45, 0, 0.28], antebrazoI: [-0.2, 0, 0], antebrazoD: [-0.5, 0, 0] }
 }
+export { POSES as POSES_HUMANO }
 const RB = POSES.relajado
 /** f va de 0 a 1 en un ciclo. Devuelve rotaciones que se suman a la base y cuánto sube la cadera. */
 export const ANIM_HUMANO = {

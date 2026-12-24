@@ -11,19 +11,21 @@
      m.hueso('Heroe', 'manoD')           // para colgarle cosas a un hueso
 */
 import * as T from 'three'
+import { piel } from './campo.js'
 import { FORMAS, crearForma, crearMaterial } from './formas.js'
 import { crearHumano, PARAMS_HUMANO, HUESOS_HUMANO } from './humano.js'
 import { crearCuadrupedo, PARAMS_CUADRUPEDO, HUESOS_CUADRUPEDO } from './cuadrupedo.js'
 import { crearCriatura, PARAMS_CRIATURA, expandir } from './criatura.js'
 import { crearAuto, PARAMS_AUTO } from './auto.js'
 import { crearDeImagen, PARAMS_IMAGEN } from './imagen.js'
-import { leerMalla } from './malla.js'
+import { leerMalla, geometria, pinturaDeUrl, texturaDe } from './malla.js'
+import { figuraDeMalla } from './esqueleto.js'
 
 export const TIPOS = { humano: PARAMS_HUMANO, cuadrupedo: PARAMS_CUADRUPEDO, criatura: PARAMS_CRIATURA, auto: PARAMS_AUTO, imagen: PARAMS_IMAGEN }
 for (const [k, f] of Object.entries(FORMAS)) TIPOS[k] = f.p
 export const HUESOS = { humano: HUESOS_HUMANO, cuadrupedo: HUESOS_CUADRUPEDO }
 /** Huesos que tiene una parte (en las criaturas dependen de sus piezas) */
-export const huesosDe = (p) => (p.tipo === 'criatura' ? expandir(p.params.piezas).filter((q) => !q.resta).map((q) => q.n) : HUESOS[p.tipo])
+export const huesosDe = (p) => (p.tipo === 'malla' ? p.params.esqueleto && (p.params.esqueleto.base === 'libre' ? expandir(p.params.esqueleto.huesos) : p.params.esqueleto.huesos).map((q) => q.n) : p.tipo === 'criatura' ? expandir(p.params.piezas).filter((q) => !q.resta).map((q) => q.n) : HUESOS[p.tipo])
 const FIGURAS = { humano: crearHumano, cuadrupedo: crearCuadrupedo, criatura: crearCriatura }
 export const esFigura = (t) => !!FIGURAS[t]
 export const conMaterial = (t) => !!FORMAS[t] || t === 'malla'
@@ -35,21 +37,40 @@ export async function construir(parte, calidad = 1) {
   calidad *= parte.simplificar || 1
   let fig = null
   if (parte.tipo === 'grupo' || parte.tipo === 'punto') return { obj: g }
-  if (FORMAS[parte.tipo] || parte.tipo === 'malla') {
-    const m = new T.Mesh(parte.tipo === 'malla' ? leerMalla(p.malla) : crearForma(parte.tipo, p), crearMaterial({ ...parte.material, ...(parte.tipo === 'plano' ? { dobleCara: true } : {}) }, parte.tipo === 'malla'))
+  if (parte.tipo === 'malla') {
+    const M = leerMalla(p.malla), pintura = p.pintura ? await pinturaDeUrl(p.pintura) : null, mat = crearMaterial(parte.material, true); if (pintura) mat.map = texturaDe(pintura)
+    if (p.esqueleto) fig = figuraDeMalla(M, p)
+    const geo = geometria(M, { sombreado: p.sombreado, lado: pintura?.lado }), malla = fig ? piel(geo, mat, fig, 'malla') : new T.Mesh(geo, mat); malla.castShadow = malla.receiveShadow = true
+    if (fig) { const marco = new T.Group(); if (p.esqueleto.marco) new T.Matrix4().fromArray(p.esqueleto.marco).decompose(marco.position, marco.quaternion, marco.scale); marco.add(fig.raiz); fig.raiz = marco; g.add(marco); prepararFigura(fig, p) } else g.add(malla)
+    if (parte.espejo && !fig) { const e = new T.Group(); e.scale.x = -1; e.add(malla.clone()); g.add(e) }
+    return { obj: g, fig, M, malla, pintura }
+  }
+  if (FORMAS[parte.tipo]) {
+    const m = new T.Mesh(crearForma(parte.tipo, p), crearMaterial({ ...parte.material, ...(parte.tipo === 'plano' ? { dobleCara: true } : {}) }))
     m.castShadow = m.receiveShadow = true; g.add(m); await m.material.map?.userData.lista
     if (parte.espejo) { const e = new T.Group(); e.scale.x = -1; const o = m.clone(); e.add(o); g.add(e); g.userData.espejo = e }
   } else if (parte.tipo === 'imagen') g.add(await crearDeImagen(p))
   else if (parte.tipo === 'glb') { const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js'); const b = Uint8Array.from(atob(p.datos), (c) => c.charCodeAt(0)).buffer, r = await new GLTFLoader().parseAsync(b, ''); r.scene.traverse((o) => { if (o.isMesh) o.castShadow = o.receiveShadow = true }); g.add(r.scene) }
   else if (parte.tipo === 'auto') { fig = crearAuto(p); g.add(fig.raiz) }
-  else if (FIGURAS[parte.tipo]) { fig = FIGURAS[parte.tipo](p, calidad); g.add(fig.raiz); fig.p = p; fig.t = 0; fig.anim = p.animacion; posar(fig, 0) }
+  else if (FIGURAS[parte.tipo]) { fig = FIGURAS[parte.tipo](p, calidad); g.add(fig.raiz); prepararFigura(fig, p) }
   else throw new Error('No conozco el tipo de parte "' + parte.tipo + '"')
   return { obj: g, fig }
 }
+function prepararFigura(fig, p) { fig.p = p; fig.t = 0; fig.anims = { ...fig.anims, ...animacionesPropias(p) }; fig.anim = p.animacion || 'ninguna'; posar(fig, 0) }
+/** Animaciones hechas en el editor: poses clave que se mezclan en el tiempo */
+export function animacionesPropias(p) {
+  return Object.fromEntries(Object.entries(p.animaciones || {}).filter(([, a]) => a.claves.length).map(([n, a]) => { const K = [...a.claves].sort((x, y) => x.t - y.t); return [n, { dur: a.dur, propia: true, en(f) {
+    let i = K.length - 1; while (i > 0 && K[i].t > f) i--; let A = K[i], B = K[(i + 1) % K.length], t0 = A.t, t1 = B.t; if (f < K[0].t) { A = K.at(-1); B = K[0]; t0 = A.t - 1; t1 = B.t } else if (i === K.length - 1) t1 = B.t + 1
+    let u = t1 - t0 > 1e-6 ? (f - t0) / (t1 - t0) : 0; u = u * u * (3 - 2 * u); const R = {}; for (const h of new Set([...Object.keys(A.huesos), ...Object.keys(B.huesos)])) { const x = A.huesos[h] || [0, 0, 0], y = B.huesos[h] || [0, 0, 0]; R[h] = x.map((v, j) => v + (y[j] - v) * u) } return R } }] }))
+}
+/** Pone todos los huesos en reposo: así se esculpe y se pinta */
+export function descansar(fig) { for (const b of Object.values(fig.B)) { b.rotation.set(0, 0, 0); b.position.copy(b.userData.reposo) } }
 /** Pone los huesos según la pose, los ajustes a mano y la animación (f de 0 a 1) */
 export function posar(fig, f) {
   if (!fig.B) return
-  const p = fig.p, a = fig.anims[fig.anim], pose = fig.poses[p.pose] || {}, base = a?.base || pose, r = a ? a.en(f) : {}
+  const p = fig.p, a = fig.anims[fig.anim]
+  if (a?.propia) { const r = a.en(f); fig.ajustar?.(''); for (const [n, b] of Object.entries(fig.B)) { const x = b.userData.base || [0, 0, 0], q = r[n] || [0, 0, 0]; b.position.copy(b.userData.reposo); b.rotation.set(x[0] + q[0], x[1] + q[1], x[2] + q[2]) } return }
+  const pose = fig.poses[p.pose] || {}, base = a?.base || pose, r = a ? a.en(f) : {}
   fig.ajustar?.(a?.base === undefined && fig.anim !== 'quieto' && a ? 'parado' : p.pose)
   const b0 = a && !a.base && fig.anim !== 'quieto' ? {} : base
   for (const [n, b] of Object.entries(fig.B)) { const x = b.userData.base || [0, 0, 0], q = b0[n] || [0, 0, 0], w = r[n] || [0, 0, 0], m = p.huesos?.[n] || [0, 0, 0]; b.rotation.set(x[0] + q[0] + w[0] + m[0], x[1] + q[1] + w[1] + m[1], x[2] + q[2] + w[2] + m[2]) }

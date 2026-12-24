@@ -24,6 +24,7 @@ const ANIMS = {
   quieto: { dur: 3, en: (f) => ({ ...meneo(f, 6, 0.28), cabeza: [0.05 * Math.sin(f * 2 * PI), 0, 0.02 * Math.sin(f * 4 * PI)], orejaI: [0.2 * Math.max(0, Math.sin(f * 2 * PI)) ** 20, 0, 0] }) },
   caminar: { dur: 0.95, en: (f) => marcha(f, 0.42, [0, 0.5, 0.75, 0.25], 0.006) }, correr: { dur: 0.48, en: (f) => ({ ...marcha(f, 0.8, [0, 0.12, 0.5, 0.62], 0.03), cadera: [0, 0, 0.1 * Math.sin(f * 2 * PI)], pecho: [0, 0, -0.14 * Math.sin(f * 2 * PI)] }) }
 }
+export { POSES as POSES_CUADRUPEDO, ANIMS as ANIM_CUADRUPEDO }
 function marcha(f, m, d, y) {
   const r = { ...meneo(f, 2, 0.22), cabeza: [0, 0, 0.04 * Math.sin(f * 4 * PI)], y: y * Math.sin(f * 4 * PI) }
   ;[['brazoI', 'antebrazoI'], ['brazoD', 'antebrazoD'], ['musloI', 'piernaI'], ['musloD', 'piernaD']].forEach(([a, b], i) => { const w = (f + d[i]) * 2 * PI, sube = Math.max(0, Math.cos(w)); r[a] = [0, 0, m * Math.sin(w)]; r[b] = [0, 0, (i < 2 ? -1 : -0.7) * m * 1.5 * sube]; if (i > 1) r['pie' + a.slice(-1)] = [0, 0, m * 0.7 * sube] })

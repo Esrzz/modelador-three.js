@@ -6,9 +6,10 @@ Modelador web (Three.js + Vite, sin framework). Interfaz y código en español.
   - `campo.js`: campos de distancia, conversión a malla, huesos y pesos.
   - `humano.js`, `cuadrupedo.js`, `auto.js`: figuras. Cada una exporta `PARAMS_*`; el editor arma sus controles solo a partir de esa lista.
   - `criatura.js`: bichos libres a partir de una lista de piezas.
-  - `formas.js`: formas básicas, deformadores, materiales y texturas. `imagen.js`: imagen a volumen. `malla.js`: mallas en base64 y refinado.
+  - `formas.js`: formas básicas, deformadores, materiales y texturas. `imagen.js`: imagen a volumen. `malla.js`: mallas editables (guardar, refinar, extruir, pintura en textura).
+  - `esqueleto.js`: huesos, animaciones por rol, plantillas y pesos automáticos.
   - `modelo.js`: `crearModelo(json)`, el cargador.
-- `src/editor/`: interfaz, biblioteca, pinceles, guardado y exportación.
+- `src/editor/`: interfaz (`main.js`), biblioteca, guardado y exportación. `taller-malla.js` tiene los modos esculpir, pintar y editar.
 
 ## Formato `.modelo.json`
 
@@ -16,6 +17,14 @@ Modelador web (Three.js + Vite, sin framework). Interfaz y código en español.
 
 Cada parte: `{ id, nombre, tipo, params, pos, rot (radianes, XYZ), esc, padre, hueso, material, espejo, oculta, notas }`.
 Metros; +y arriba; el frente mira a +z. La izquierda del personaje es +x. Los parámetros que faltan toman el valor de fábrica.
+
+## Mallas (`tipo: 'malla'`)
+
+- `params.malla`: posiciones, color por vértice, triángulos y, si venía de una figura, huesos y pesos. `params.sombreado`: suave, bordes o facetado.
+- `params.pintura`: PNG donde cada triángulo ocupa medio cuadradito, **en el orden de los triángulos** (ver `celda` y `esquinas`). Si se cambia la geometría hay que llamar a `marcarUV` antes y `reempacar` después; si no, la pintura se mezcla.
+- `params.esqueleto`: `{ base: 'libre' | 'humano' | 'cuadrupedo', huesos, marco, eje }`. En `libre`, los huesos son `{ n, padre, rol, a, b, espejo }`, como las piezas de una criatura.
+- `params.animaciones`: `{ nombre: { dur, claves: [{ t: 0 a 1, huesos: { n: [x, y, z] } }] } }`. Sirve para cualquier figura, no solo mallas.
+- Se esculpe y se pinta siempre con los huesos en reposo (`descansar`).
 
 ## Crear una criatura nueva
 
