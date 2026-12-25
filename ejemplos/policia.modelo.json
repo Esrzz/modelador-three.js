@@ -1,0 +1,2322 @@
+{
+ "formato": "taller3d",
+ "version": 1,
+ "nombre": "Policía",
+ "uso": "Policía de patrulla",
+ "colision": "cápsula",
+ "notas": "El frente mira a +z. La pistola, la radio, la linterna y el bastón son partes sueltas: se pueden sacar o pasar a la mano. Para muchos policías a la vez, cargarlo con { calidad: 2 } o más.",
+ "partes": [
+  {
+   "pos": [0, 0, 0],
+   "rot": [0, 0, 0],
+   "esc": [1, 1, 1],
+   "id": "poli",
+   "tipo": "humano",
+   "nombre": "Policía",
+   "notas": "Animaciones: patrulla (caminata propia; avanzar a 1.00 m/s para que los pies no patinen), quieto, caminar, correr, saludar, golpear. Las prendas siguen a los huesos.",
+   "params": {
+    "realismo": 1,
+    "edad": 0.3,
+    "sombraBarba": 0.55,
+    "altura": 1.82,
+    "hombros": 1.05,
+    "pecho": 1.05,
+    "cintura": 1.02,
+    "musculo": 0.3,
+    "cuello": 0.95,
+    "cabeza": 0.97,
+    "piel": "#c98f6f",
+    "caraAncho": 0.96,
+    "mandibula": 0.94,
+    "menton": 1.1,
+    "nariz": 1.05,
+    "iris": "#4a5f6b",
+    "labios": 0.25,
+    "boca": 0.96,
+    "labio": "#a5564e",
+    "sonrisa": 0,
+    "ceno": 0.25,
+    "cejas": 1.05,
+    "peinado": "rapado",
+    "pelo": "#1d1512",
+    "arriba": "nada",
+    "abajo": "nada",
+    "pies": "descalzo",
+    "pose": "relajado",
+    "animacion": "patrulla",
+    "animaciones": {
+     "patrulla": {
+      "dur": 1.1,
+      "continuo": true,
+      "claves": [
+       {
+        "t": 0,
+        "y": -0.043,
+        "huesos": {
+         "cadera": [0, -0.07, 0],
+         "columna": [0.02, 0.056, 0],
+         "pecho": [0.025, 0.098, 0],
+         "cuello": [-0.02, -0.042, 0],
+         "cabeza": [-0.013, -0.035, 0],
+         "musloI": [-0.424, 0.07, 0],
+         "piernaI": [0.089, 0, 0],
+         "pieI": [0.034, 0, 0],
+         "musloD": [-0.109, 0.07, 0],
+         "piernaD": [0.694, 0, 0],
+         "pieD": [-0.245, 0, 0],
+         "brazoI": [0.398, 0, -0.14],
+         "brazoD": [-0.318, 0, 0.14],
+         "antebrazoI": [-0.3, 0, -0.08],
+         "antebrazoD": [-0.48, 0, 0.08],
+         "manoI": [-0.06, 0, 0],
+         "manoD": [-0.06, 0, 0]
+        }
+       },
+       {
+        "t": 0.063,
+        "y": -0.046,
+        "huesos": {
+         "cadera": [0, -0.065, 0.01],
+         "columna": [0.02, 0.052, -0.007],
+         "pecho": [0.025, 0.091, -0.006],
+         "cuello": [-0.02, -0.039, 0],
+         "cabeza": [-0.017, -0.032, 0.003],
+         "musloI": [-0.488, 0.065, -0.01],
+         "piernaI": [0.34, 0, 0],
+         "pieI": [0.008, 0, 0],
+         "musloD": [-0.041, 0.065, -0.01],
+         "piernaD": [0.688, 0, 0],
+         "pieD": [-0.129, 0, 0],
+         "brazoI": [0.385, 0, -0.14],
+         "brazoD": [-0.305, 0, 0.14],
+         "antebrazoI": [-0.3, 0, -0.08],
+         "antebrazoD": [-0.5, 0, 0.08],
+         "manoI": [-0.06, 0, 0],
+         "manoD": [-0.06, 0, 0]
+        }
+       },
+       {
+        "t": 0.125,
+        "y": -0.039,
+        "huesos": {
+         "cadera": [0, -0.049, 0.018],
+         "columna": [0.02, 0.04, -0.012],
+         "pecho": [0.025, 0.069, -0.011],
+         "cuello": [-0.02, -0.03, 0],
+         "cabeza": [-0.025, -0.025, 0.005],
+         "musloI": [-0.445, 0.049, -0.018],
+         "piernaI": [0.395, 0, 0],
+         "pieI": [0.049, 0, 0],
+         "musloD": [0.093, 0.049, -0.018],
+         "piernaD": [0.538, 0, 0],
+         "pieD": [0.011, 0, 0],
+         "brazoI": [0.319, 0, -0.14],
+         "brazoD": [-0.239, 0, 0.14],
+         "antebrazoI": [-0.3, 0, -0.08],
+         "antebrazoD": [-0.489, 0, 0.08],
+         "manoI": [-0.06, 0, 0],
+         "manoD": [-0.06, 0, 0]
+        }
+       },
+       {
+        "t": 0.188,
+        "y": -0.027,
+        "huesos": {
+         "cadera": [0, -0.027, 0.023],
+         "columna": [0.02, 0.021, -0.016],
+         "pecho": [0.025, 0.038, -0.014],
+         "cuello": [-0.02, -0.016, 0],
+         "cabeza": [-0.033, -0.013, 0.007],
+         "musloI": [-0.369, 0.027, -0.023],
+         "piernaI": [0.419, 0, 0],
+         "pieI": [-0.05, 0, 0],
+         "musloD": [-0.013, 0.027, -0.023],
+         "piernaD": [0.64, 0, 0],
+         "pieD": [-0.095, 0, 0],
+         "brazoI": [0.21, 0, -0.14],
+         "brazoD": [-0.13, 0, 0.14],
+         "antebrazoI": [-0.3, 0, -0.08],
+         "antebrazoD": [-0.449, 0, 0.08],
+         "manoI": [-0.06, 0, 0],
+         "manoD": [-0.06, 0, 0]
+        }
+       },
+       {
+        "t": 0.25,
+        "y": -0.017,
+        "huesos": {
+         "cadera": [0, 0, 0.025],
+         "columna": [0.02, 0, -0.017],
+         "pecho": [0.025, 0, -0.015],
+         "cuello": [-0.02, 0, 0],
+         "cabeza": [-0.037, 0, 0.008],
+         "musloI": [-0.266, 0, -0.025],
+         "piernaI": [0.386, 0, 0],
+         "pieI": [-0.121, 0, 0],
+         "musloD": [-0.274, 0, -0.025],
+         "piernaD": [0.833, 0, 0],
+         "pieD": [-0.336, 0, 0],
+         "brazoI": [0.076, 0, -0.14],
+         "brazoD": [0.004, 0, 0.14],
+         "antebrazoI": [-0.3, 0, -0.08],
+         "antebrazoD": [-0.387, 0, 0.08],
+         "manoI": [-0.06, 0, 0],
+         "manoD": [-0.06, 0, 0]
+        }
+       },
+       {
+        "t": 0.313,
+        "y": -0.014,
+        "huesos": {
+         "cadera": [0, 0.027, 0.023],
+         "columna": [0.02, -0.021, -0.016],
+         "pecho": [0.025, -0.038, -0.014],
+         "cuello": [-0.02, 0.016, 0],
+         "cabeza": [-0.033, 0.013, 0.007],
+         "musloI": [-0.172, -0.027, -0.023],
+         "piernaI": [0.372, 0, 0],
+         "pieI": [-0.2, 0, 0],
+         "musloD": [-0.499, -0.027, -0.023],
+         "piernaD": [0.841, 0, 0],
+         "pieD": [-0.361, 0, 0],
+         "brazoI": [-0.064, 0, -0.14],
+         "brazoD": [0.144, 0, 0.14],
+         "antebrazoI": [-0.3, 0, -0.08],
+         "antebrazoD": [-0.311, 0, 0.08],
+         "manoI": [-0.06, 0, 0],
+         "manoD": [-0.06, 0, 0]
+        }
+       },
+       {
+        "t": 0.375,
+        "y": -0.021,
+        "huesos": {
+         "cadera": [0, 0.049, 0.018],
+         "columna": [0.02, -0.04, -0.012],
+         "pecho": [0.025, -0.069, -0.011],
+         "cuello": [-0.02, 0.03, 0],
+         "cabeza": [-0.025, 0.025, 0.005],
+         "musloI": [-0.118, -0.049, -0.018],
+         "piernaI": [0.431, 0, 0],
+         "pieI": [-0.289, 0, 0],
+         "musloD": [-0.562, -0.049, -0.018],
+         "piernaD": [0.579, 0, 0],
+         "pieD": [-0.231, 0, 0],
+         "brazoI": [-0.188, 0, -0.14],
+         "brazoD": [0.268, 0, 0.14],
+         "antebrazoI": [-0.366, 0, -0.08],
+         "antebrazoD": [-0.3, 0, 0.08],
+         "manoI": [-0.06, 0, 0],
+         "manoD": [-0.06, 0, 0]
+        }
+       },
+       {
+        "t": 0.438,
+        "y": -0.033,
+        "huesos": {
+         "cadera": [0, 0.065, 0.01],
+         "columna": [0.02, -0.052, -0.007],
+         "pecho": [0.025, -0.091, -0.006],
+         "cuello": [-0.02, 0.039, 0],
+         "cabeza": [-0.017, 0.032, 0.003],
+         "musloI": [-0.122, -0.065, -0.01],
+         "piernaI": [0.586, 0, 0],
+         "pieI": [-0.31, 0, 0],
+         "musloD": [-0.426, -0.065, -0.01],
+         "piernaD": [0.089, 0, 0],
+         "pieD": [0.037, 0, 0],
+         "brazoI": [-0.277, 0, -0.14],
+         "brazoD": [0.357, 0, 0.14],
+         "antebrazoI": [-0.433, 0, -0.08],
+         "antebrazoD": [-0.3, 0, 0.08],
+         "manoI": [-0.06, 0, 0],
+         "manoD": [-0.06, 0, 0]
+        }
+       },
+       {
+        "t": 0.5,
+        "y": -0.043,
+        "huesos": {
+         "cadera": [0, 0.07, 0],
+         "columna": [0.02, -0.056, 0],
+         "pecho": [0.025, -0.098, 0],
+         "cuello": [-0.02, 0.042, 0],
+         "cabeza": [-0.013, 0.035, 0],
+         "musloI": [-0.109, -0.07, 0],
+         "piernaI": [0.694, 0, 0],
+         "pieI": [-0.245, 0, 0],
+         "musloD": [-0.424, -0.07, 0],
+         "piernaD": [0.089, 0, 0],
+         "pieD": [0.034, 0, 0],
+         "brazoI": [-0.318, 0, -0.14],
+         "brazoD": [0.398, 0, 0.14],
+         "antebrazoI": [-0.48, 0, -0.08],
+         "antebrazoD": [-0.3, 0, 0.08],
+         "manoI": [-0.06, 0, 0],
+         "manoD": [-0.06, 0, 0]
+        }
+       },
+       {
+        "t": 0.563,
+        "y": -0.046,
+        "huesos": {
+         "cadera": [0, 0.065, -0.01],
+         "columna": [0.02, -0.052, 0.007],
+         "pecho": [0.025, -0.091, 0.006],
+         "cuello": [-0.02, 0.039, 0],
+         "cabeza": [-0.017, 0.032, -0.003],
+         "musloI": [-0.041, -0.065, 0.01],
+         "piernaI": [0.688, 0, 0],
+         "pieI": [-0.129, 0, 0],
+         "musloD": [-0.488, -0.065, 0.01],
+         "piernaD": [0.34, 0, 0],
+         "pieD": [0.008, 0, 0],
+         "brazoI": [-0.305, 0, -0.14],
+         "brazoD": [0.385, 0, 0.14],
+         "antebrazoI": [-0.5, 0, -0.08],
+         "antebrazoD": [-0.3, 0, 0.08],
+         "manoI": [-0.06, 0, 0],
+         "manoD": [-0.06, 0, 0]
+        }
+       },
+       {
+        "t": 0.625,
+        "y": -0.039,
+        "huesos": {
+         "cadera": [0, 0.049, -0.018],
+         "columna": [0.02, -0.04, 0.012],
+         "pecho": [0.025, -0.069, 0.011],
+         "cuello": [-0.02, 0.03, 0],
+         "cabeza": [-0.025, 0.025, -0.005],
+         "musloI": [0.093, -0.049, 0.018],
+         "piernaI": [0.538, 0, 0],
+         "pieI": [0.011, 0, 0],
+         "musloD": [-0.445, -0.049, 0.018],
+         "piernaD": [0.395, 0, 0],
+         "pieD": [0.049, 0, 0],
+         "brazoI": [-0.239, 0, -0.14],
+         "brazoD": [0.319, 0, 0.14],
+         "antebrazoI": [-0.489, 0, -0.08],
+         "antebrazoD": [-0.3, 0, 0.08],
+         "manoI": [-0.06, 0, 0],
+         "manoD": [-0.06, 0, 0]
+        }
+       },
+       {
+        "t": 0.688,
+        "y": -0.027,
+        "huesos": {
+         "cadera": [0, 0.027, -0.023],
+         "columna": [0.02, -0.021, 0.016],
+         "pecho": [0.025, -0.038, 0.014],
+         "cuello": [-0.02, 0.016, 0],
+         "cabeza": [-0.033, 0.013, -0.007],
+         "musloI": [-0.013, -0.027, 0.023],
+         "piernaI": [0.64, 0, 0],
+         "pieI": [-0.095, 0, 0],
+         "musloD": [-0.369, -0.027, 0.023],
+         "piernaD": [0.419, 0, 0],
+         "pieD": [-0.05, 0, 0],
+         "brazoI": [-0.13, 0, -0.14],
+         "brazoD": [0.21, 0, 0.14],
+         "antebrazoI": [-0.449, 0, -0.08],
+         "antebrazoD": [-0.3, 0, 0.08],
+         "manoI": [-0.06, 0, 0],
+         "manoD": [-0.06, 0, 0]
+        }
+       },
+       {
+        "t": 0.75,
+        "y": -0.017,
+        "huesos": {
+         "cadera": [0, 0, -0.025],
+         "columna": [0.02, 0, 0.017],
+         "pecho": [0.025, 0, 0.015],
+         "cuello": [-0.02, 0, 0],
+         "cabeza": [-0.037, 0, -0.007],
+         "musloI": [-0.274, 0, 0.025],
+         "piernaI": [0.833, 0, 0],
+         "pieI": [-0.336, 0, 0],
+         "musloD": [-0.266, 0, 0.025],
+         "piernaD": [0.386, 0, 0],
+         "pieD": [-0.121, 0, 0],
+         "brazoI": [0.004, 0, -0.14],
+         "brazoD": [0.076, 0, 0.14],
+         "antebrazoI": [-0.387, 0, -0.08],
+         "antebrazoD": [-0.3, 0, 0.08],
+         "manoI": [-0.06, 0, 0],
+         "manoD": [-0.06, 0, 0]
+        }
+       },
+       {
+        "t": 0.813,
+        "y": -0.014,
+        "huesos": {
+         "cadera": [0, -0.027, -0.023],
+         "columna": [0.02, 0.021, 0.016],
+         "pecho": [0.025, 0.038, 0.014],
+         "cuello": [-0.02, -0.016, 0],
+         "cabeza": [-0.033, -0.013, -0.007],
+         "musloI": [-0.499, 0.027, 0.023],
+         "piernaI": [0.841, 0, 0],
+         "pieI": [-0.361, 0, 0],
+         "musloD": [-0.172, 0.027, 0.023],
+         "piernaD": [0.372, 0, 0],
+         "pieD": [-0.2, 0, 0],
+         "brazoI": [0.144, 0, -0.14],
+         "brazoD": [-0.064, 0, 0.14],
+         "antebrazoI": [-0.311, 0, -0.08],
+         "antebrazoD": [-0.3, 0, 0.08],
+         "manoI": [-0.06, 0, 0],
+         "manoD": [-0.06, 0, 0]
+        }
+       },
+       {
+        "t": 0.875,
+        "y": -0.021,
+        "huesos": {
+         "cadera": [0, -0.049, -0.018],
+         "columna": [0.02, 0.04, 0.012],
+         "pecho": [0.025, 0.069, 0.011],
+         "cuello": [-0.02, -0.03, 0],
+         "cabeza": [-0.025, -0.025, -0.005],
+         "musloI": [-0.562, 0.049, 0.018],
+         "piernaI": [0.579, 0, 0],
+         "pieI": [-0.231, 0, 0],
+         "musloD": [-0.118, 0.049, 0.018],
+         "piernaD": [0.431, 0, 0],
+         "pieD": [-0.289, 0, 0],
+         "brazoI": [0.268, 0, -0.14],
+         "brazoD": [-0.188, 0, 0.14],
+         "antebrazoI": [-0.3, 0, -0.08],
+         "antebrazoD": [-0.366, 0, 0.08],
+         "manoI": [-0.06, 0, 0],
+         "manoD": [-0.06, 0, 0]
+        }
+       },
+       {
+        "t": 0.938,
+        "y": -0.033,
+        "huesos": {
+         "cadera": [0, -0.065, -0.01],
+         "columna": [0.02, 0.052, 0.007],
+         "pecho": [0.025, 0.091, 0.006],
+         "cuello": [-0.02, -0.039, 0],
+         "cabeza": [-0.017, -0.032, -0.003],
+         "musloI": [-0.426, 0.065, 0.01],
+         "piernaI": [0.089, 0, 0],
+         "pieI": [0.037, 0, 0],
+         "musloD": [-0.122, 0.065, 0.01],
+         "piernaD": [0.586, 0, 0],
+         "pieD": [-0.31, 0, 0],
+         "brazoI": [0.357, 0, -0.14],
+         "brazoD": [-0.277, 0, 0.14],
+         "antebrazoI": [-0.3, 0, -0.08],
+         "antebrazoD": [-0.433, 0, 0.08],
+         "manoI": [-0.06, 0, 0],
+         "manoD": [-0.06, 0, 0]
+        }
+       }
+      ]
+     }
+    },
+    "prendas": [
+     {
+      "n": "Camisa",
+      "color": "#1d2841",
+      "rugosidad": 0.86,
+      "relieve": "tela",
+      "relieveFuerza": 0.5,
+      "detalle": 0.0062,
+      "tapa": true,
+      "formas": [
+       {
+        "forma": "cuerpo",
+        "de": ["torso", "brazos"],
+        "mezcla": 0.05,
+        "inflar": 0.013,
+        "arrugas": 1.5
+       },
+       {
+        "op": "cortar",
+        "forma": "caja",
+        "tam": [0.9, 0.576, 0.6],
+        "pos": [0, 1.187, 0]
+       },
+       {
+        "op": "cortar",
+        "forma": "plano",
+        "normal": [0, 0.94, 0.34],
+        "d": 1.39
+       },
+       {
+        "op": "restar",
+        "forma": "capsula",
+        "a": [0.374, 0.905, 0],
+        "b": [0.45, 0.72, 0],
+        "r0": 0.055,
+        "r1": 0.07,
+        "espejo": true
+       },
+       {
+        "op": "surco",
+        "forma": "capsula",
+        "a": [0.172, 1.56, 0],
+        "b": [0.16, 1.27, 0],
+        "r0": 0.062,
+        "r1": 0.062,
+        "espejo": true,
+        "ancho": 0.0022,
+        "hondo": 0.0016
+       },
+       {
+        "op": "surco",
+        "forma": "plano",
+        "normal": [0, 1, 0.15],
+        "d": 1.392,
+        "ancho": 0.002,
+        "hondo": 0.0008
+       }
+      ]
+     },
+     {
+      "n": "Tapeta",
+      "color": "#1d2841",
+      "rugosidad": 0.86,
+      "relieve": "tela",
+      "relieveFuerza": 0.5,
+      "detalle": 0.003,
+      "formas": [
+       {
+        "forma": "prenda",
+        "n": "Camisa",
+        "inflar": 0.0022
+       },
+       {
+        "op": "cortar",
+        "forma": "contorno",
+        "puntos": [
+         [-0.017, 0.95],
+         [0.017, 0.95],
+         [0.017, 1.45],
+         [-0.017, 1.45]
+        ],
+        "alto": 0.3,
+        "pos": [0, 0, 0.16],
+        "k": 0.002
+       },
+       {
+        "op": "surco",
+        "forma": "caja",
+        "tam": [0.026, 0.8, 0.5],
+        "pos": [0, 1.2, 0.2],
+        "ancho": 0.0011,
+        "hondo": 0.0009
+       }
+      ]
+     },
+     {
+      "n": "Puños",
+      "origen": "mano",
+      "espejo": true,
+      "color": "#1a2235",
+      "rugosidad": 0.86,
+      "relieve": "tela",
+      "relieveFuerza": 0.5,
+      "detalle": 0.003,
+      "formas": [
+       {
+        "forma": "cilindro",
+        "radio": 0.0405,
+        "radio2": 0.0445,
+        "alto": 0.062,
+        "r": 0.004,
+        "pos": [0, 0.027, -0.003]
+       },
+       {
+        "op": "restar",
+        "forma": "cilindro",
+        "radio": 0.035,
+        "alto": 0.1,
+        "pos": [0, -0.035, -0.002]
+       },
+       {
+        "op": "surco",
+        "forma": "caja",
+        "tam": [0.2, 0.05, 0.2],
+        "pos": [0, 0.027, 0],
+        "ancho": 0.0012,
+        "hondo": 0.0009
+       }
+      ]
+     },
+     {
+      "n": "Botones del puño",
+      "origen": "mano",
+      "espejo": true,
+      "rigido": true,
+      "color": "#d2a544",
+      "rugosidad": 0.28,
+      "metal": 1,
+      "sombra": 0.8,
+      "desgaste": 0.06,
+      "detalle": 0.0013,
+      "apoyar": {
+       "sobre": "Puños",
+       "en": [0, 0.015, -0.012],
+       "hacia": [-1, 0, 0]
+      },
+      "formas": [
+       {
+        "forma": "elipsoide",
+        "radios": [0.0058, 0.0058, 0.0026]
+       }
+      ]
+     },
+     {
+      "n": "Cuello",
+      "color": "#1d2841",
+      "rugosidad": 0.86,
+      "relieve": "tela",
+      "relieveFuerza": 0.5,
+      "detalle": 0.0036,
+      "formas": [
+       {
+        "forma": "cuerpo",
+        "de": "torso",
+        "inflar": 0.0165
+       },
+       {
+        "op": "cortar",
+        "forma": "plano",
+        "normal": [0, 0.94, 0.34],
+        "d": 1.411,
+        "k": 0.003
+       },
+       {
+        "op": "cortar",
+        "forma": "plano",
+        "normal": [0, -0.94, -0.34],
+        "d": -1.36
+       },
+       {
+        "op": "restar",
+        "forma": "cuerpo",
+        "de": "torso",
+        "inflar": 0.009
+       }
+      ]
+     },
+     {
+      "n": "Solapas",
+      "color": "#1d2841",
+      "rugosidad": 0.86,
+      "relieve": "tela",
+      "relieveFuerza": 0.5,
+      "detalle": 0.0028,
+      "detalleMax": 0.0042,
+      "espejo": true,
+      "formas": [
+       {
+        "forma": "cuerpo",
+        "de": "torso",
+        "inflar": 0.0225
+       },
+       {
+        "op": "cortar",
+        "forma": "contorno",
+        "puntos": [
+         [0.004, 1.474],
+         [0.05, 1.378],
+         [0.09, 1.44],
+         [0.085, 1.53],
+         [0.004, 1.53]
+        ],
+        "alto": 0.24,
+        "pos": [0, 0, 0.11],
+        "k": 0.003
+       },
+       {
+        "op": "surco",
+        "forma": "contorno",
+        "puntos": [
+         [0.0095, 1.475],
+         [0.05, 1.387],
+         [0.084, 1.44],
+         [0.08, 1.56],
+         [0.0095, 1.56]
+        ],
+        "alto": 0.24,
+        "pos": [0, 0, 0.11],
+        "ancho": 0.0012,
+        "hondo": 0.001
+       },
+       {
+        "op": "cortar",
+        "forma": "plano",
+        "normal": [0, 0.94, 0.34],
+        "d": 1.418,
+        "k": 0.005
+       },
+       {
+        "op": "restar",
+        "forma": "cuerpo",
+        "de": "torso",
+        "inflar": 0.0145
+       }
+      ]
+     },
+     {
+      "n": "Vuelta del cuello",
+      "color": "#1d2841",
+      "rugosidad": 0.86,
+      "relieve": "tela",
+      "relieveFuerza": 0.5,
+      "detalle": 0.0036,
+      "formas": [
+       {
+        "forma": "cuerpo",
+        "de": "torso",
+        "inflar": 0.0225
+       },
+       {
+        "op": "cortar",
+        "forma": "plano",
+        "normal": [0, 0.94, 0.34],
+        "d": 1.418,
+        "k": 0.005
+       },
+       {
+        "op": "cortar",
+        "forma": "plano",
+        "normal": [0, -0.95, -0.3],
+        "d": -1.362,
+        "k": 0.002
+       },
+       {
+        "op": "cortar",
+        "forma": "plano",
+        "normal": [0, 0, 1],
+        "d": 0.004
+       },
+       {
+        "op": "cortar",
+        "forma": "caja",
+        "tam": [0.2, 0.4, 0.4],
+        "r": 0.05,
+        "pos": [0, 1.45, 0],
+        "k": 0.003
+       },
+       {
+        "op": "restar",
+        "forma": "cuerpo",
+        "de": "torso",
+        "inflar": 0.0145
+       }
+      ]
+     },
+     {
+      "n": "Corbata",
+      "color": "#0c0e13",
+      "rugosidad": 0.7,
+      "relieve": "tela",
+      "relieveFuerza": 0.7,
+      "detalle": 0.0028,
+      "formas": [
+       {
+        "forma": "prenda",
+        "n": "Camisa",
+        "inflar": 0.007
+       },
+       {
+        "op": "cortar",
+        "forma": "contorno",
+        "puntos": [
+         [-0.012, 1.462],
+         [0.012, 1.462],
+         [0.02, 1.2],
+         [0.029, 1.06],
+         [0, 1.02],
+         [-0.029, 1.06],
+         [-0.02, 1.2]
+        ],
+        "alto": 0.3,
+        "pos": [0, 0, 0.16],
+        "k": 0.004
+       }
+      ]
+     },
+     {
+      "n": "Nudo",
+      "origen": "pecho",
+      "rigido": true,
+      "color": "#0c0e13",
+      "rugosidad": 0.7,
+      "relieve": "tela",
+      "relieveFuerza": 0.7,
+      "detalle": 0.0022,
+      "apoyar": {
+       "sobre": "Corbata",
+       "en": [0, 0.262]
+      },
+      "formas": [
+       {
+        "forma": "contorno",
+        "puntos": [
+         [-0.021, 0.016],
+         [0.021, 0.016],
+         [0.0115, -0.02],
+         [-0.0115, -0.02]
+        ],
+        "alto": 0.026,
+        "r": 0.007,
+        "pos": [0, 0, 0]
+       }
+      ]
+     },
+     {
+      "n": "Traba",
+      "origen": "pecho",
+      "rigido": true,
+      "color": "#d2a544",
+      "rugosidad": 0.28,
+      "metal": 1,
+      "sombra": 0.8,
+      "desgaste": 0.06,
+      "detalle": 0.0016,
+      "apoyar": {
+       "sobre": "Corbata",
+       "en": [0, 0.02]
+      },
+      "formas": [
+       {
+        "forma": "caja",
+        "tam": [0.05, 0.0068, 0.004],
+        "r": 0.0015
+       },
+       {
+        "forma": "cilindro",
+        "radio": 0.0055,
+        "alto": 0.0045,
+        "rot": [1.5707963267948966, 0, 0],
+        "pos": [0, 0, 0.001]
+       }
+      ]
+     },
+     {
+      "n": "Bolsillos",
+      "color": "#1d2841",
+      "rugosidad": 0.86,
+      "relieve": "tela",
+      "relieveFuerza": 0.5,
+      "detalle": 0.003,
+      "espejo": true,
+      "formas": [
+       {
+        "forma": "prenda",
+        "n": "Camisa",
+        "inflar": 0.0042
+       },
+       {
+        "op": "cortar",
+        "forma": "caja",
+        "tam": [0.094, 0.112, 0.3],
+        "r": 0.01,
+        "pos": [0.089, 1.215, 0.16],
+        "k": 0.003
+       },
+       {
+        "op": "relieve",
+        "forma": "caja",
+        "tam": [0.024, 0.2, 0.3],
+        "pos": [0.089, 1.21, 0.16],
+        "levanta": 0.0022,
+        "borde": 0.002
+       },
+       {
+        "op": "surco",
+        "forma": "caja",
+        "tam": [0.086, 0.104, 0.4],
+        "r": 0.008,
+        "pos": [0.089, 1.215, 0.16],
+        "ancho": 0.0011,
+        "hondo": 0.0009
+       }
+      ]
+     },
+     {
+      "n": "Tapas",
+      "color": "#1d2841",
+      "rugosidad": 0.86,
+      "relieve": "tela",
+      "relieveFuerza": 0.5,
+      "detalle": 0.0028,
+      "espejo": true,
+      "formas": [
+       {
+        "forma": "prenda",
+        "n": "Camisa",
+        "inflar": 0.0085
+       },
+       {
+        "op": "cortar",
+        "forma": "contorno",
+        "puntos": [
+         [0.039, 1.28],
+         [0.139, 1.28],
+         [0.139, 1.245],
+         [0.112, 1.24],
+         [0.089, 1.226],
+         [0.066, 1.24],
+         [0.039, 1.245]
+        ],
+        "alto": 0.3,
+        "pos": [0, 0, 0.16],
+        "k": 0.003
+       },
+       {
+        "op": "surco",
+        "forma": "contorno",
+        "puntos": [
+         [0.043, 1.276],
+         [0.135, 1.276],
+         [0.135, 1.249],
+         [0.111, 1.244],
+         [0.089, 1.231],
+         [0.067, 1.244],
+         [0.043, 1.249]
+        ],
+        "alto": 0.4,
+        "pos": [0, 0, 0.16],
+        "ancho": 0.0011,
+        "hondo": 0.0009
+       }
+      ]
+     },
+     {
+      "n": "Botones",
+      "origen": "pecho",
+      "rigido": true,
+      "espejo": true,
+      "color": "#d2a544",
+      "rugosidad": 0.28,
+      "metal": 1,
+      "sombra": 0.8,
+      "desgaste": 0.06,
+      "detalle": 0.0013,
+      "apoyar": {
+       "sobre": "Tapas",
+       "en": [0.089, 0.047]
+      },
+      "formas": [
+       {
+        "forma": "elipsoide",
+        "radios": [0.007, 0.007, 0.0034]
+       },
+       {
+        "op": "surco",
+        "forma": "esfera",
+        "radio": 0.0052,
+        "ancho": 0.0008,
+        "hondo": 0.0006
+       }
+      ]
+     },
+     {
+      "n": "Botones de la camisa",
+      "color": "#0e1118",
+      "rugosidad": 0.35,
+      "detalle": 0.0013,
+      "apoyar": {
+       "sobre": "Tapeta",
+       "en": [
+        [0, 1]
+       ]
+      },
+      "formas": [
+       {
+        "forma": "cilindro",
+        "radio": 0.0055,
+        "alto": 0.003,
+        "r": 0.001,
+        "rot": [1.5707963267948966, 0, 0]
+       }
+      ]
+     },
+     {
+      "n": "Charreteras",
+      "origen": "brazo",
+      "rigido": false,
+      "espejo": true,
+      "color": "#1a2235",
+      "rugosidad": 0.86,
+      "relieve": "tela",
+      "relieveFuerza": 0.5,
+      "detalle": 0.0026,
+      "formas": [
+       {
+        "forma": "prenda",
+        "n": "Camisa",
+        "inflar": 0.0065
+       },
+       {
+        "op": "cortar",
+        "forma": "caja",
+        "tam": [0.13, 0.3, 0.054],
+        "r": 0.012,
+        "rot": [0, 0, -0.38],
+        "pos": [-0.034, 0.09, 0],
+        "k": 0.003
+       },
+       {
+        "op": "surco",
+        "forma": "caja",
+        "tam": [0.122, 0.4, 0.046],
+        "r": 0.01,
+        "rot": [0, 0, -0.38],
+        "pos": [-0.034, 0.09, 0],
+        "ancho": 0.0012,
+        "hondo": 0.001
+       }
+      ]
+     },
+     {
+      "n": "Botón de charretera",
+      "origen": "pecho",
+      "espejo": true,
+      "color": "#d2a544",
+      "rugosidad": 0.28,
+      "metal": 1,
+      "sombra": 0.8,
+      "desgaste": 0.06,
+      "detalle": 0.0013,
+      "apoyar": {
+       "sobre": "Charreteras",
+       "en": [0.105, 0.2, 0],
+       "hacia": [0, -1, 0]
+      },
+      "formas": [
+       {
+        "forma": "elipsoide",
+        "radios": [0.0062, 0.0062, 0.0036]
+       }
+      ]
+     },
+     {
+      "n": "Pantalón",
+      "color": "#1a2235",
+      "rugosidad": 0.86,
+      "relieve": "tela",
+      "relieveFuerza": 0.5,
+      "detalle": 0.007,
+      "tapa": true,
+      "formas": [
+       {
+        "forma": "cuerpo",
+        "de": ["torso", "piernas"],
+        "mezcla": 0.03,
+        "inflar": 0.0135
+       },
+       {
+        "forma": "capsula",
+        "a": [0.09, 0.84, 0],
+        "b": [0.1, 0.05, -0.006],
+        "r0": 0.086,
+        "r1": 0.06,
+        "espejo": true,
+        "k": 0.02
+       },
+       {
+        "op": "arrugas",
+        "levanta": 1.7
+       },
+       {
+        "op": "cortar",
+        "forma": "caja",
+        "tam": [0.8, 0.94, 0.6],
+        "pos": [0, 0.522, 0],
+        "k": 0.002
+       },
+       {
+        "op": "restar",
+        "forma": "capsula",
+        "a": [0.1, 0.02, -0.005],
+        "b": [0.1, 0.066, -0.008],
+        "r0": 0.051,
+        "r1": 0.047,
+        "espejo": true
+       },
+       {
+        "op": "surco",
+        "forma": "plano",
+        "normal": [1, 0, 0],
+        "d": 0,
+        "ancho": 0.0022,
+        "hondo": 0.0016
+       },
+       {
+        "op": "surco",
+        "forma": "contorno",
+        "puntos": [
+         [0.095, 0.985],
+         [0.16, 0.86],
+         [0.3, 0.86],
+         [0.3, 0.985]
+        ],
+        "alto": 0.4,
+        "pos": [0, 0, 0.21],
+        "espejo": true,
+        "ancho": 0.0022,
+        "hondo": 0.0018
+       }
+      ]
+     },
+     {
+      "n": "Franja",
+      "espejo": true,
+      "color": "#33508a",
+      "rugosidad": 0.86,
+      "relieve": "tela",
+      "relieveFuerza": 0.5,
+      "detalle": 0.004,
+      "formas": [
+       {
+        "forma": "prenda",
+        "n": "Pantalón",
+        "inflar": 0.0036
+       },
+       {
+        "op": "cortar",
+        "forma": "caja",
+        "tam": [0.12, 0.84, 0.018],
+        "pos": [0.185, 0.48, -0.006]
+       }
+      ]
+     },
+     {
+      "n": "Borceguíes",
+      "espejo": true,
+      "tapa": true,
+      "color": "#0d0d0f",
+      "rugosidad": 0.3,
+      "relieve": "cuero",
+      "relieveFuerza": 0.22,
+      "detalle": 0.0042,
+      "sombra": 0.8,
+      "formas": [
+       {
+        "forma": "cuerpo",
+        "de": "pies",
+        "inflar": 0.008
+       },
+       {
+        "forma": "capsula",
+        "a": [0.1, 0.2, -0.014],
+        "b": [0.101, 0.09, -0.016],
+        "r0": 0.049,
+        "r1": 0.044,
+        "k": 0.03
+       },
+       {
+        "forma": "capsula",
+        "a": [0.102, 0.052, -0.032],
+        "b": [0.106, 0.04, 0.09],
+        "r0": 0.043,
+        "r1": 0.041,
+        "k": 0.03
+       },
+       {
+        "forma": "elipsoide",
+        "radios": [0.047, 0.03, 0.058],
+        "pos": [0.108, 0.041, 0.118],
+        "k": 0.025
+       },
+       {
+        "op": "cortar",
+        "forma": "plano",
+        "normal": [0, -1, 0],
+        "d": -0.02
+       },
+       {
+        "op": "surco",
+        "forma": "elipsoide",
+        "radios": [0.09, 0.09, 0.07],
+        "pos": [0.108, 0.03, 0.16],
+        "ancho": 0.0016,
+        "hondo": 0.0014
+       },
+       {
+        "op": "surco",
+        "forma": "caja",
+        "tam": [0.2, 0.1, 0.075],
+        "r": 0.02,
+        "pos": [0.1, 0.05, -0.07],
+        "ancho": 0.0016,
+        "hondo": 0.0013
+       },
+       {
+        "op": "relieve",
+        "forma": "caja",
+        "tam": [0.034, 0.3, 0.2],
+        "pos": [0.104, 0.2, 0.1],
+        "levanta": 0.0022,
+        "borde": 0.002
+       }
+      ]
+     },
+     {
+      "n": "Suelas",
+      "espejo": true,
+      "tapa": true,
+      "color": "#0a0a0b",
+      "rugosidad": 0.85,
+      "relieve": "goma",
+      "detalle": 0.004,
+      "formas": [
+       {
+        "forma": "elipsoide",
+        "radios": [0.052, 0.4, 0.088],
+        "pos": [0.108, 0.013, 0.094]
+       },
+       {
+        "forma": "elipsoide",
+        "radios": [0.043, 0.4, 0.066],
+        "pos": [0.102, 0.013, -0.024],
+        "k": 0.07
+       },
+       {
+        "op": "cortar",
+        "forma": "caja",
+        "tam": [0.3, 0.026, 0.5],
+        "pos": [0.1, 0.013, 0.05],
+        "k": 0.004
+       },
+       {
+        "op": "surco",
+        "forma": "plano",
+        "normal": [0, 1, 0],
+        "d": 0.017,
+        "ancho": 0.0016,
+        "hondo": 0.0014
+       }
+      ]
+     },
+     {
+      "n": "Cinturón",
+      "origen": "cadera",
+      "rugosidad": 0.42,
+      "relieve": "cuero",
+      "relieveFuerza": 0.45,
+      "color": "#101113",
+      "detalle": 0.0045,
+      "formas": [
+       {
+        "forma": "cuerpo",
+        "de": "torso",
+        "inflar": 0.0275
+       },
+       {
+        "op": "cortar",
+        "forma": "caja",
+        "tam": [0.8, 0.054, 0.8],
+        "pos": [0, 0.052, 0],
+        "k": 0.004
+       },
+       {
+        "op": "restar",
+        "forma": "cuerpo",
+        "de": "torso",
+        "inflar": 0.012
+       },
+       {
+        "op": "surco",
+        "forma": "caja",
+        "tam": [2, 0.044, 2],
+        "pos": [0, 0.052, 0],
+        "ancho": 0.0013,
+        "hondo": 0.0012
+       }
+      ]
+     },
+     {
+      "n": "Hebilla",
+      "origen": "cadera",
+      "rigido": true,
+      "color": "#d2a544",
+      "rugosidad": 0.28,
+      "metal": 1,
+      "sombra": 0.8,
+      "desgaste": 0.06,
+      "detalle": 0.0018,
+      "apoyar": {
+       "sobre": "Cinturón",
+       "en": [0, 0.052]
+      },
+      "formas": [
+       {
+        "forma": "caja",
+        "tam": [0.066, 0.058, 0.008],
+        "r": 0.0035
+       },
+       {
+        "op": "relieve",
+        "forma": "caja",
+        "tam": [0.054, 0.046, 0.1],
+        "r": 0.004,
+        "levanta": -0.0022,
+        "borde": 0.001
+       },
+       {
+        "op": "relieve",
+        "forma": "contorno",
+        "puntos": [
+         [0, 0.018],
+         [0.00441, 0.00607],
+         [0.01712, 0.00556],
+         [0.00713, -0.00232],
+         [0.01058, -0.01456],
+         [0, -0.0075],
+         [-0.01058, -0.01456],
+         [-0.00713, -0.00232],
+         [-0.01712, 0.00556],
+         [-0.00441, 0.00607]
+        ],
+        "alto": 0.1,
+        "levanta": 0.0022,
+        "borde": 0.0008
+       }
+      ]
+     },
+     {
+      "n": "Presillas",
+      "origen": "cadera",
+      "rugosidad": 0.42,
+      "relieve": "cuero",
+      "relieveFuerza": 0.45,
+      "color": "#101113",
+      "detalle": 0.0026,
+      "espejo": true,
+      "apoyar": {
+       "sobre": "Cinturón",
+       "en": [0.062, 0.052]
+      },
+      "formas": [
+       {
+        "forma": "caja",
+        "tam": [0.018, 0.064, 0.008],
+        "r": 0.003
+       },
+       {
+        "op": "surco",
+        "forma": "caja",
+        "tam": [0.012, 0.058, 0.1],
+        "r": 0.002,
+        "ancho": 0.0009,
+        "hondo": 0.0008
+       }
+      ]
+     },
+     {
+      "n": "Broches",
+      "origen": "cadera",
+      "rigido": true,
+      "espejo": true,
+      "color": "#d2a544",
+      "rugosidad": 0.28,
+      "metal": 1,
+      "sombra": 0.8,
+      "desgaste": 0.06,
+      "detalle": 0.0013,
+      "apoyar": {
+       "sobre": "Presillas",
+       "en": [0.062, 0.052]
+      },
+      "formas": [
+       {
+        "forma": "elipsoide",
+        "radios": [0.0052, 0.0052, 0.0026]
+       }
+      ]
+     },
+     {
+      "n": "Portacargadores",
+      "origen": "cadera",
+      "rigido": true,
+      "rugosidad": 0.42,
+      "relieve": "cuero",
+      "relieveFuerza": 0.45,
+      "color": "#101113",
+      "detalle": 0.003,
+      "apoyar": {
+       "sobre": "Cinturón",
+       "en": [
+        [0.098, 0.05, 0],
+        [0.132, 0.05, 0]
+       ],
+       "hacia": [-0.45, 0, -1]
+      },
+      "formas": [
+       {
+        "forma": "caja",
+        "tam": [0.032, 0.088, 0.03],
+        "r": 0.006,
+        "pos": [0, -0.008, 0.012]
+       },
+       {
+        "forma": "caja",
+        "tam": [0.034, 0.036, 0.034],
+        "r": 0.006,
+        "pos": [0, 0.022, 0.012]
+       },
+       {
+        "op": "surco",
+        "forma": "caja",
+        "tam": [0.025, 0.08, 0.2],
+        "r": 0.004,
+        "pos": [0, -0.008, 0.012],
+        "ancho": 0.001,
+        "hondo": 0.0009
+       }
+      ]
+     },
+     {
+      "n": "Broches del portacargador",
+      "origen": "cadera",
+      "rigido": true,
+      "color": "#c4c9ce",
+      "rugosidad": 0.28,
+      "metal": 1,
+      "sombra": 0.8,
+      "desgaste": 0.06,
+      "detalle": 0.0013,
+      "apoyar": {
+       "sobre": "Portacargadores",
+       "en": [
+        [0.098, 0.06, 0],
+        [0.132, 0.06, 0]
+       ],
+       "hacia": [-0.45, 0, -1]
+      },
+      "formas": [
+       {
+        "forma": "elipsoide",
+        "radios": [0.0048, 0.0048, 0.0024]
+       }
+      ]
+     },
+     {
+      "n": "Funda de esposas",
+      "origen": "cadera",
+      "rigido": true,
+      "rugosidad": 0.42,
+      "relieve": "cuero",
+      "relieveFuerza": 0.45,
+      "color": "#101113",
+      "detalle": 0.0032,
+      "apoyar": {
+       "sobre": "Cinturón",
+       "en": [0.085, 0.045, 0],
+       "hacia": [-0.25, 0, 1]
+      },
+      "formas": [
+       {
+        "forma": "caja",
+        "tam": [0.072, 0.082, 0.034],
+        "r": 0.012,
+        "pos": [0, 0, 0.013]
+       },
+       {
+        "op": "relieve",
+        "forma": "contorno",
+        "puntos": [
+         [-0.05, 0.05],
+         [0.05, 0.05],
+         [0.05, 0],
+         [0.014, -0.02],
+         [-0.014, -0.02],
+         [-0.05, 0]
+        ],
+        "alto": 0.2,
+        "levanta": 0.003,
+        "borde": 0.0014
+       },
+       {
+        "op": "surco",
+        "forma": "caja",
+        "tam": [0.062, 0.072, 0.2],
+        "r": 0.009,
+        "ancho": 0.0011,
+        "hondo": 0.001
+       }
+      ]
+     },
+     {
+      "n": "Pistolera",
+      "origen": "cadera",
+      "rigido": true,
+      "rugosidad": 0.42,
+      "relieve": "cuero",
+      "relieveFuerza": 0.45,
+      "color": "#101113",
+      "detalle": 0.0032,
+      "apoyar": {
+       "sobre": "Cinturón",
+       "en": [-0.2, 0.045, 0.012],
+       "hacia": [1, 0, 0]
+      },
+      "formas": [
+       {
+        "forma": "caja",
+        "tam": [0.05, 0.07, 0.012],
+        "r": 0.004,
+        "pos": [0, 0, 0.004]
+       },
+       {
+        "forma": "caja",
+        "tam": [0.058, 0.17, 0.038],
+        "r": 0.013,
+        "pos": [0.004, -0.085, 0.022],
+        "rot": [0, 0, 0.06],
+        "k": 0.012
+       },
+       {
+        "op": "restar",
+        "forma": "caja",
+        "tam": [0.045, 0.1, 0.026],
+        "r": 0.004,
+        "pos": [0.002, 0, 0.024]
+       },
+       {
+        "op": "surco",
+        "forma": "caja",
+        "tam": [0.047, 0.158, 0.2],
+        "r": 0.01,
+        "pos": [0.004, -0.085, 0.022],
+        "rot": [0, 0, 0.06],
+        "ancho": 0.0012,
+        "hondo": 0.0011
+       },
+       {
+        "forma": "tubo",
+        "puntos": [
+         [-0.018, -0.02, 0.043],
+         [-0.016, 0.03, 0.045],
+         [-0.012, 0.058, 0.03],
+         [-0.01, 0.05, 0.008]
+        ],
+        "cinta": [0.012, 0.003]
+       }
+      ]
+     },
+     {
+      "n": "Micrófono",
+      "origen": "pecho",
+      "rigido": true,
+      "rugosidad": 0.5,
+      "relieve": "goma",
+      "relieveFuerza": 0.25,
+      "color": "#17181a",
+      "detalle": 0.0022,
+      "apoyar": {
+       "sobre": "Camisa",
+       "en": [0.128, 0.19],
+       "giro": -0.12
+      },
+      "formas": [
+       {
+        "forma": "caja",
+        "tam": [0.044, 0.066, 0.026],
+        "r": 0.008,
+        "pos": [0, 0, 0.013]
+       },
+       {
+        "op": "relieve",
+        "forma": "caja",
+        "tam": [0.032, 0.036, 0.2],
+        "r": 0.005,
+        "pos": [0, -0.008, 0],
+        "levanta": -0.0016,
+        "borde": 0.0008
+       },
+       {
+        "op": "surco",
+        "forma": "caja",
+        "tam": [0.024, 0.0016, 0.2],
+        "pos": [0, -0.02, 0],
+        "repetir": {
+         "n": 5,
+         "paso": [0, 0.006, 0]
+        },
+        "ancho": 0.0012,
+        "hondo": 0.0014
+       },
+       {
+        "forma": "cilindro",
+        "radio": 0.006,
+        "alto": 0.014,
+        "pos": [0.01, 0.036, 0.012],
+        "r": 0.002
+       },
+       {
+        "forma": "esfera",
+        "radio": 0.0028,
+        "pos": [-0.012, 0.024, 0.026],
+        "color": "#b3261e"
+       }
+      ]
+     },
+     {
+      "n": "Cable",
+      "origen": "pecho",
+      "rigido": true,
+      "detalleMax": 0.0022,
+      "color": "#111214",
+      "rugosidad": 0.5,
+      "detalle": 0.0016,
+      "formas": [
+       {
+        "forma": "tubo",
+        "radio": 0.0021,
+        "puntos": [
+         [0.1348, 0.162, 0.1],
+         [0.1326, 0.1572, 0.1052],
+         [0.1287, 0.1524, 0.1031],
+         [0.1316, 0.1476, 0.0978],
+         [0.1391, 0.1428, 0.0984],
+         [0.1418, 0.138, 0.1048],
+         [0.1378, 0.1332, 0.1078],
+         [0.1357, 0.1284, 0.1035],
+         [0.141, 0.1236, 0.0994],
+         [0.1478, 0.1188, 0.1026],
+         [0.1477, 0.114, 0.1088],
+         [0.1431, 0.1092, 0.1089],
+         [0.1434, 0.1044, 0.1034],
+         [0.1503, 0.0996, 0.1014],
+         [0.1552, 0.0948, 0.1066],
+         [0.1526, 0.09, 0.1114],
+         [0.1487, 0.0852, 0.1088],
+         [0.1517, 0.0804, 0.1033],
+         [0.1589, 0.0756, 0.104],
+         [0.1611, 0.0708, 0.1101],
+         [0.1568, 0.066, 0.1125],
+         [0.1546, 0.0612, 0.1077],
+         [0.1599, 0.0564, 0.1035],
+         [0.1662, 0.0516, 0.1066],
+         [0.1655, 0.0468, 0.1124],
+         [0.1606, 0.042, 0.1119],
+         [0.1608, 0.0372, 0.106],
+         [0.1675, 0.0324, 0.1039],
+         [0.1717, 0.0276, 0.1089],
+         [0.1685, 0.0228, 0.1131],
+         [0.1643, 0.018, 0.1099],
+         [0.1671, 0.0132, 0.1041],
+         [0.1739, 0.0084, 0.1046],
+         [0.1754, 0.0036, 0.1103],
+         [0.1705, -0.0012, 0.112],
+         [0.1681, -0.006, 0.1067],
+         [0.1731, -0.0108, 0.1022],
+         [0.1787, -0.0156, 0.1052],
+         [0.1773, -0.0204, 0.1104],
+         [0.1719, -0.0252, 0.1092],
+         [0.1719, -0.03, 0.1028],
+         [0.1782, -0.0348, 0.1005],
+         [0.1816, -0.0396, 0.1052],
+         [0.1777, -0.0444, 0.1088],
+         [0.1731, -0.0492, 0.1048],
+         [0.1757, -0.054, 0.0986],
+         [0.182, -0.0588, 0.099],
+         [0.1826, -0.0636, 0.1043],
+         [0.1771, -0.0684, 0.1053],
+         [0.1744, -0.0732, 0.0993],
+         [0.1791, -0.078, 0.0946],
+         [0.1841, -0.0828, 0.0974],
+         [0.1819, -0.0876, 0.102],
+         [0.1761, -0.0924, 0.1001],
+         [0.1759, -0.0972, 0.0932],
+         [0.1818, -0.102, 0.0908],
+         [0.1845, -0.1068, 0.0952],
+         [0.1799, -0.1116, 0.0981],
+         [0.175, -0.1164, 0.0935],
+         [0.1775, -0.1212, 0.087],
+         [0.1832, -0.126, 0.0872],
+         [0.1832, -0.1308, 0.0922],
+         [0.1772, -0.1356, 0.0924],
+         [0.1744, -0.1404, 0.0859],
+         [0.1789, -0.1452, 0.081],
+         [0.1834, -0.15, 0.0837],
+         [0.1805, -0.1548, 0.0879],
+         [0.1744, -0.1596, 0.0852],
+         [0.1743, -0.1644, 0.078],
+         [0.1799, -0.1692, 0.0755],
+         [0.1821, -0.174, 0.0798],
+         [0.177, -0.1788, 0.0821],
+         [0.1721, -0.1836, 0.0769],
+         [0.1746, -0.1884, 0.0703],
+         [0.1801, -0.1932, 0.0705],
+         [0.1795, -0.198, 0.0751]
+        ]
+       }
+      ]
+     },
+     {
+      "n": "Banda de la gorra",
+      "origen": "cabeza",
+      "rigido": true,
+      "color": "#0d1019",
+      "rugosidad": 0.9,
+      "relieve": "cordura",
+      "relieveFuerza": 0.5,
+      "detalle": 0.0034,
+      "formas": [
+       {
+        "forma": "cuerpo",
+        "de": "craneo",
+        "inflar": 0.0085
+       },
+       {
+        "op": "cortar",
+        "forma": "plano",
+        "normal": [0, 0.985, -0.17],
+        "d": 0.087
+       },
+       {
+        "op": "cortar",
+        "forma": "plano",
+        "normal": [0, -0.985, 0.17],
+        "d": -0.047
+       },
+       {
+        "op": "restar",
+        "forma": "cuerpo",
+        "de": "craneo",
+        "inflar": 0
+       }
+      ]
+     },
+     {
+      "n": "Plato",
+      "origen": "cabeza",
+      "rigido": true,
+      "color": "#1d2841",
+      "rugosidad": 0.86,
+      "relieve": "tela",
+      "relieveFuerza": 0.5,
+      "detalle": 0.0055,
+      "formas": [
+       {
+        "forma": "cuerpo",
+        "de": "craneo",
+        "inflar": 0.0078
+       },
+       {
+        "op": "cortar",
+        "forma": "plano",
+        "normal": [0, -0.985, 0.17],
+        "d": -0.08
+       },
+       {
+        "forma": "elipsoide",
+        "radios": [0.126, 0.028, 0.138],
+        "pos": [0, 0.128, -0.004],
+        "rot": [-0.24, 0, 0],
+        "k": 0.05
+       },
+       {
+        "op": "cortar",
+        "forma": "plano",
+        "normal": [0, -0.985, 0.17],
+        "d": -0.08
+       },
+       {
+        "op": "restar",
+        "forma": "cuerpo",
+        "de": "craneo",
+        "inflar": 0.0035
+       },
+       {
+        "op": "surco",
+        "forma": "elipsoide",
+        "radios": [0.119, 0.4, 0.131],
+        "pos": [0, 0.128, -0.004],
+        "rot": [-0.24, 0, 0],
+        "ancho": 0.0024,
+        "hondo": 0.0018
+       },
+       {
+        "op": "ruido",
+        "levanta": 0.0022,
+        "frecuencia": 26
+       }
+      ]
+     },
+     {
+      "n": "Visera",
+      "origen": "cabeza",
+      "rigido": true,
+      "color": "#08080a",
+      "rugosidad": 0.14,
+      "barniz": 1,
+      "desgaste": 0.03,
+      "sombra": 0.2,
+      "detalle": 0.0023,
+      "detalleMax": 0.0034,
+      "formas": [
+       {
+        "forma": "esfera",
+        "radio": 0.167,
+        "hueco": 0.0058,
+        "pos": [0, -0.086, 0.034]
+       },
+       {
+        "op": "cortar",
+        "forma": "elipsoide",
+        "radios": [0.086, 0.5, 0.074],
+        "pos": [0, 0.05, 0.078],
+        "k": 0.002
+       },
+       {
+        "op": "cortar",
+        "forma": "plano",
+        "normal": [0, -1, 0],
+        "d": 0
+       },
+       {
+        "op": "restar",
+        "forma": "cuerpo",
+        "de": "craneo",
+        "inflar": 0.004
+       },
+       {
+        "op": "cortar",
+        "forma": "plano",
+        "normal": [0, 0, -1],
+        "d": -0.03
+       }
+      ]
+     },
+     {
+      "n": "Cordón de la gorra",
+      "origen": "cabeza",
+      "rigido": true,
+      "color": "#d2a544",
+      "rugosidad": 0.4,
+      "metal": 1,
+      "sombra": 0.8,
+      "desgaste": 0.06,
+      "detalle": 0.0018,
+      "formas": [
+       {
+        "forma": "cuerpo",
+        "de": "craneo",
+        "inflar": 0.0125
+       },
+       {
+        "op": "cortar",
+        "forma": "plano",
+        "normal": [0, 0.985, -0.17],
+        "d": 0.0545,
+        "k": 0.003
+       },
+       {
+        "op": "cortar",
+        "forma": "plano",
+        "normal": [0, -0.985, 0.17],
+        "d": -0.0475,
+        "k": 0.003
+       },
+       {
+        "op": "cortar",
+        "forma": "plano",
+        "normal": [0, 0, -1],
+        "d": -0.012
+       },
+       {
+        "op": "restar",
+        "forma": "cuerpo",
+        "de": "craneo",
+        "inflar": 0.007
+       }
+      ]
+     },
+     {
+      "n": "Base de la placa",
+      "origen": "pecho",
+      "rigido": true,
+      "color": "#d2a544",
+      "rugosidad": 0.28,
+      "metal": 1,
+      "sombra": 0.8,
+      "desgaste": 0.06,
+      "detalle": 0.0018,
+      "apoyar": {
+       "sobre": "Camisa",
+       "en": [0.089, 0.122]
+      },
+      "formas": [
+       {
+        "forma": "contorno",
+        "puntos": [
+         [0, 0.031],
+         [0.021, 0.026],
+         [0.0245, 0.017],
+         [0.0225, 0],
+         [0.0225, -0.012],
+         [0, -0.0305],
+         [-0.0225, -0.012],
+         [-0.0225, 0],
+         [-0.0245, 0.017],
+         [-0.021, 0.026]
+        ],
+        "alto": 0.007,
+        "r": 0.0016,
+        "pos": [0, 0, 0.002]
+       }
+      ]
+     },
+     {
+      "n": "Placa",
+      "origen": "pecho",
+      "rigido": true,
+      "apoyar": {
+       "sobre": "Base de la placa",
+       "en": [0.089, 0.122]
+      },
+      "calco": {
+       "svg": "<svg viewBox=\"0 0 200 250\"><defs><radialGradient id=\"g\" cx=\".4\" cy=\".3\" r=\".9\"><stop offset=\"0\" stop-color=\"#fff3c0\"/><stop offset=\".5\" stop-color=\"#d9ac45\"/><stop offset=\"1\" stop-color=\"#8a6420\"/></radialGradient></defs><path d=\"M100 4 L124 26 L160 18 L176 46 L196 60 Q178 100 190 140 Q184 206 100 246 Q16 206 10 140 Q22 100 4 60 L24 46 L40 18 L76 26 Z\" fill=\"url(#g)\" stroke=\"#6b4a14\" stroke-width=\"4\"/><path d=\"M100 20 L128 40 L160 34 L178 64 Q164 102 174 140 Q168 192 100 228 Q32 192 26 140 Q36 102 22 64 L40 34 L72 40 Z\" fill=\"none\" stroke=\"#7b571b\" stroke-width=\"3\"/><path d=\"M30 62 Q100 34 170 62 L166 88 Q100 60 34 88 Z\" fill=\"#14264f\" stroke=\"#fbe7a6\" stroke-width=\"2.5\"/><text x=\"100\" y=\"77\" font-family=\"Arial\" font-weight=\"900\" font-size=\"23\" fill=\"#ffe9a8\" text-anchor=\"middle\" letter-spacing=\"1.5\">POLICÍA</text><circle cx=\"100\" cy=\"135\" r=\"42\" fill=\"#14264f\" stroke=\"#fbe7a6\" stroke-width=\"4\"/><polygon points=\"100.0,101.0 108.8,124.9 134.2,125.9 114.3,141.6 121.2,166.1 100.0,152.0 78.8,166.1 85.7,141.6 65.8,125.9 91.2,124.9\" fill=\"#ffe08a\" stroke=\"#8a6420\" stroke-width=\"2\"/><rect x=\"58\" y=\"188\" width=\"84\" height=\"22\" rx=\"4\" fill=\"#14264f\" stroke=\"#fbe7a6\" stroke-width=\"2\"/><text x=\"100\" y=\"206\" font-family=\"Arial\" font-weight=\"900\" font-size=\"18\" fill=\"#ffe9a8\" text-anchor=\"middle\" letter-spacing=\"2\">4127</text></svg>",
+       "tam": [0.05, 0.0625],
+       "alto": 0.0009,
+       "relieve": 1.2,
+       "rugosidad": 0.32,
+       "metal": 0.75
+      }
+     },
+     {
+      "n": "Escudo del brazo",
+      "origen": "brazo",
+      "espejo": true,
+      "apoyar": {
+       "sobre": "Camisa",
+       "en": [0, -0.085, -0.002],
+       "hacia": [-1, 0, 0]
+      },
+      "calco": {
+       "svg": "<svg viewBox=\"0 0 200 230\"><defs><pattern id=\"h\" width=\"4\" height=\"4\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(35)\"><rect width=\"4\" height=\"4\" fill=\"#fff\" fill-opacity=\"0\"/><rect width=\"4\" height=\"1.6\" fill=\"#000\" fill-opacity=\".28\"/></pattern></defs><path d=\"M8 24 Q100 -10 192 24 L192 120 Q186 192 100 226 Q14 192 8 120 Z\" fill=\"#c9a045\"/><path d=\"M18 32 Q100 2 182 32 L182 120 Q176 184 100 214 Q24 184 18 120 Z\" fill=\"#14213f\"/><text x=\"100\" y=\"56\" font-family=\"Arial\" font-weight=\"900\" font-size=\"33\" fill=\"#f3d684\" text-anchor=\"middle\" letter-spacing=\"1\">POLICÍA</text><circle cx=\"100\" cy=\"122\" r=\"48\" fill=\"none\" stroke=\"#c9a045\" stroke-width=\"4\"/><polygon points=\"100.0,84.0 109.4,111.1 138.0,111.6 115.2,128.9 123.5,156.4 100.0,140.0 76.5,156.4 84.8,128.9 62.0,111.6 90.6,111.1\" fill=\"#f0f0ea\"/><path d=\"M52 150 Q60 186 100 194 M148 150 Q140 186 100 194\" stroke=\"#7fa06a\" stroke-width=\"7\" fill=\"none\" stroke-dasharray=\"9 4\"/><path d=\"M8 24 Q100 -10 192 24 L192 120 Q186 192 100 226 Q14 192 8 120 Z\" fill=\"url(#h)\"/></svg>",
+       "tam": [0.072, 0.083],
+       "alto": 0.0022,
+       "relieve": 0.8,
+       "rugosidad": 0.85
+      }
+     },
+     {
+      "n": "Galones",
+      "origen": "brazo",
+      "espejo": true,
+      "apoyar": {
+       "sobre": "Camisa",
+       "en": [0, -0.165, -0.002],
+       "hacia": [-1, 0, 0]
+      },
+      "calco": {
+       "svg": "<svg viewBox=\"0 0 100 100\"><g fill=\"none\" stroke=\"#e0b64f\" stroke-width=\"13\" stroke-linejoin=\"miter\"><path d=\"M8 46 L50 14 L92 46\"/><path d=\"M8 70 L50 38 L92 70\"/><path d=\"M8 94 L50 62 L92 94\"/></g></svg>",
+       "tam": [0.05, 0.05],
+       "alto": 0.002,
+       "relieve": 0.8,
+       "rugosidad": 0.8
+      }
+     },
+     {
+      "n": "Nombre",
+      "origen": "pecho",
+      "rigido": true,
+      "apoyar": {
+       "sobre": "Camisa",
+       "en": [-0.089, 0.102]
+      },
+      "calco": {
+       "svg": "<svg viewBox=\"0 0 300 66\"><rect x=\"2\" y=\"2\" width=\"296\" height=\"62\" rx=\"9\" fill=\"#d3a745\" stroke=\"#7b571b\" stroke-width=\"4\"/><text x=\"150\" y=\"47\" font-family=\"Arial\" font-weight=\"800\" font-size=\"38\" fill=\"#17130a\" text-anchor=\"middle\" letter-spacing=\"3\">R. MEDINA</text></svg>",
+       "tam": [0.066, 0.0145],
+       "alto": 0.0035,
+       "relieve": 0.8,
+       "rugosidad": 0.3,
+       "metal": 0.8
+      }
+     },
+     {
+      "n": "Espalda",
+      "origen": "pecho",
+      "apoyar": {
+       "sobre": "Camisa",
+       "en": [0, 0.075],
+       "hacia": [0, 0, 1]
+      },
+      "calco": {
+       "svg": "<svg viewBox=\"0 0 480 120\"><defs><pattern id=\"h\" width=\"4\" height=\"4\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(35)\"><rect width=\"4\" height=\"4\" fill=\"#fff\" fill-opacity=\"0\"/><rect width=\"4\" height=\"1.6\" fill=\"#000\" fill-opacity=\".28\"/></pattern></defs><text x=\"240\" y=\"96\" font-family=\"Arial\" font-weight=\"900\" font-size=\"104\" fill=\"#e4e6e4\" text-anchor=\"middle\" letter-spacing=\"4\">POLICÍA</text></svg>",
+       "tam": [0.24, 0.06],
+       "alto": 0.0025,
+       "relieve": 0.5,
+       "rugosidad": 0.75
+      }
+     },
+     {
+      "n": "Base del escudo",
+      "origen": "cabeza",
+      "rigido": true,
+      "color": "#d2a544",
+      "rugosidad": 0.28,
+      "metal": 1,
+      "sombra": 0.8,
+      "desgaste": 0.06,
+      "detalle": 0.0016,
+      "apoyar": {
+       "sobre": "Banda de la gorra",
+       "en": [0, 0.092]
+      },
+      "formas": [
+       {
+        "forma": "contorno",
+        "puntos": [
+         [0, 0.024],
+         [0.017, 0.02],
+         [0.0195, 0.012],
+         [0.018, -0.008],
+         [0, -0.0235],
+         [-0.018, -0.008],
+         [-0.0195, 0.012],
+         [-0.017, 0.02]
+        ],
+        "alto": 0.014,
+        "r": 0.0016,
+        "pos": [0, 0, 0.004]
+       }
+      ]
+     },
+     {
+      "n": "Escudo de la gorra",
+      "origen": "cabeza",
+      "rigido": true,
+      "apoyar": {
+       "sobre": "Base del escudo",
+       "en": [0, 0.092]
+      },
+      "calco": {
+       "svg": "<svg viewBox=\"0 0 200 250\"><defs><radialGradient id=\"g\" cx=\".4\" cy=\".3\" r=\".9\"><stop offset=\"0\" stop-color=\"#fff3c0\"/><stop offset=\".5\" stop-color=\"#d9ac45\"/><stop offset=\"1\" stop-color=\"#8a6420\"/></radialGradient></defs><path d=\"M100 4 L124 26 L160 18 L176 46 L196 60 Q178 100 190 140 Q184 206 100 246 Q16 206 10 140 Q22 100 4 60 L24 46 L40 18 L76 26 Z\" fill=\"url(#g)\" stroke=\"#6b4a14\" stroke-width=\"4\"/><path d=\"M100 20 L128 40 L160 34 L178 64 Q164 102 174 140 Q168 192 100 228 Q32 192 26 140 Q36 102 22 64 L40 34 L72 40 Z\" fill=\"none\" stroke=\"#7b571b\" stroke-width=\"3\"/><path d=\"M30 62 Q100 34 170 62 L166 88 Q100 60 34 88 Z\" fill=\"#14264f\" stroke=\"#fbe7a6\" stroke-width=\"2.5\"/><text x=\"100\" y=\"77\" font-family=\"Arial\" font-weight=\"900\" font-size=\"23\" fill=\"#ffe9a8\" text-anchor=\"middle\" letter-spacing=\"1.5\">POLICÍA</text><circle cx=\"100\" cy=\"135\" r=\"42\" fill=\"#14264f\" stroke=\"#fbe7a6\" stroke-width=\"4\"/><polygon points=\"100.0,101.0 108.8,124.9 134.2,125.9 114.3,141.6 121.2,166.1 100.0,152.0 78.8,166.1 85.7,141.6 65.8,125.9 91.2,124.9\" fill=\"#ffe08a\" stroke=\"#8a6420\" stroke-width=\"2\"/><rect x=\"58\" y=\"188\" width=\"84\" height=\"22\" rx=\"4\" fill=\"#14264f\" stroke=\"#fbe7a6\" stroke-width=\"2\"/><text x=\"100\" y=\"206\" font-family=\"Arial\" font-weight=\"900\" font-size=\"18\" fill=\"#ffe9a8\" text-anchor=\"middle\" letter-spacing=\"2\">★</text></svg>",
+       "tam": [0.039, 0.049],
+       "alto": 0.0009,
+       "relieve": 1.2,
+       "rugosidad": 0.32,
+       "metal": 0.75
+      }
+     }
+    ]
+   }
+  },
+  {
+   "pos": [-0.192, 0, 0.012],
+   "rot": [1.5708, 0, 0],
+   "esc": [1, 1, 1],
+   "id": "pistola",
+   "tipo": "escultura",
+   "nombre": "Pistola",
+   "padre": "poli",
+   "hueso": "cadera",
+   "notas": "En la pistolera. Para desenfundar, colgarla del hueso manoD.",
+   "material": {
+    "color": "#1b1c1f",
+    "rugosidad": 0.42,
+    "metal": 0.65,
+    "relieve": "metal",
+    "relieveFuerza": 0.2,
+    "desgaste": 0.1
+   },
+   "params": {
+    "detalle": 0.0021,
+    "formas": [
+     {
+      "forma": "caja",
+      "tam": [0.026, 0.03, 0.18],
+      "r": 0.003,
+      "pos": [0, 0, 0.02]
+     },
+     {
+      "forma": "caja",
+      "tam": [0.024, 0.02, 0.15],
+      "r": 0.003,
+      "pos": [0, -0.022, 0.03],
+      "color": "#141517"
+     },
+     {
+      "forma": "caja",
+      "tam": [0.028, 0.105, 0.046],
+      "r": 0.009,
+      "pos": [0, -0.07, -0.05],
+      "rot": [0.22, 0, 0],
+      "color": "#141517",
+      "k": 0.004
+     },
+     {
+      "forma": "aro",
+      "radio": 0.021,
+      "tubo": 0.0032,
+      "alto": 0.005,
+      "pos": [0, -0.045, 0.002],
+      "rot": [0, 0, 1.5708],
+      "color": "#141517"
+     },
+     {
+      "forma": "caja",
+      "tam": [0.006, 0.022, 0.006],
+      "r": 0.002,
+      "pos": [0, -0.042, 0],
+      "rot": [-0.25, 0, 0]
+     },
+     {
+      "op": "restar",
+      "forma": "cilindro",
+      "radio": 0.0058,
+      "alto": 0.05,
+      "pos": [0, 0.002, 0.1],
+      "rot": [1.5708, 0, 0]
+     },
+     {
+      "op": "surco",
+      "forma": "caja",
+      "tam": [0.1, 0.022, 0.0012],
+      "pos": [0, 0.002, -0.064],
+      "repetir": {
+       "n": 7,
+       "paso": [0, 0, 0.0045]
+      },
+      "ancho": 0.001,
+      "hondo": 0.0012
+     },
+     {
+      "op": "relieve",
+      "forma": "caja",
+      "tam": [0.1, 0.012, 0.034],
+      "pos": [0.02, 0.006, 0.03],
+      "levanta": -0.0012
+     },
+     {
+      "forma": "caja",
+      "tam": [0.004, 0.006, 0.008],
+      "pos": [0, 0.017, 0.1]
+     },
+     {
+      "forma": "caja",
+      "tam": [0.016, 0.006, 0.008],
+      "pos": [0, 0.017, -0.06]
+     },
+     {
+      "op": "surco",
+      "forma": "caja",
+      "tam": [0.1, 0.06, 0.0015],
+      "pos": [0, -0.075, -0.066],
+      "rot": [0.22, 0, 0],
+      "repetir": {
+       "n": 7,
+       "paso": [0, 0, 0.005]
+      },
+      "ancho": 0.001,
+      "hondo": 0.0008
+     }
+    ]
+   }
+  },
+  {
+   "pos": [0, -0.065, -0.048],
+   "rot": [0, 0, 0],
+   "esc": [1, 1, 1],
+   "id": "agarre",
+   "tipo": "punto",
+   "nombre": "agarre",
+   "padre": "pistola"
+  },
+  {
+   "pos": [0, 0.002, 0.112],
+   "rot": [0, 0, 0],
+   "esc": [1, 1, 1],
+   "id": "canon",
+   "tipo": "punto",
+   "nombre": "cañón",
+   "padre": "pistola"
+  },
+  {
+   "pos": [0.185, 0.05, 0.035],
+   "rot": [0, 1.2, 0],
+   "esc": [1, 1, 1],
+   "id": "radio",
+   "tipo": "escultura",
+   "nombre": "Radio",
+   "padre": "poli",
+   "hueso": "cadera",
+   "material": {
+    "color": "#18191b",
+    "rugosidad": 0.5,
+    "relieve": "goma",
+    "relieveFuerza": 0.25
+   },
+   "params": {
+    "detalle": 0.0022,
+    "formas": [
+     {
+      "forma": "caja",
+      "tam": [0.054, 0.125, 0.034],
+      "r": 0.007
+     },
+     {
+      "op": "relieve",
+      "forma": "caja",
+      "tam": [0.036, 0.022, 0.2],
+      "r": 0.002,
+      "pos": [0, 0.03, 0.1],
+      "levanta": -0.0014,
+      "color": "#4d6a58"
+     },
+     {
+      "op": "relieve",
+      "forma": "caja",
+      "tam": [0.0085, 0.006, 0.1],
+      "r": 0.0015,
+      "pos": [-0.0125, 0.008, 0.05],
+      "repetir": {
+       "n": 3,
+       "paso": [0.0125, 0, 0]
+      },
+      "levanta": 0.0014,
+      "color": "#8d9194"
+     },
+     {
+      "op": "surco",
+      "forma": "caja",
+      "tam": [0.034, 0.0016, 0.1],
+      "pos": [0, -0.045, 0.05],
+      "repetir": {
+       "n": 7,
+       "paso": [0, 0.0062, 0]
+      },
+      "ancho": 0.0012,
+      "hondo": 0.0016
+     },
+     {
+      "forma": "cilindro",
+      "radio": 0.0075,
+      "alto": 0.02,
+      "pos": [0.014, 0.07, 0],
+      "r": 0.002
+     },
+     {
+      "forma": "capsula",
+      "a": [-0.014, 0.06, 0],
+      "b": [-0.014, 0.18, 0],
+      "r0": 0.0062,
+      "r1": 0.0042
+     }
+    ]
+   }
+  },
+  {
+   "pos": [0.13, 0, -0.135],
+   "rot": [0, 0, 0.05],
+   "esc": [1, 1, 1],
+   "id": "linterna",
+   "tipo": "escultura",
+   "nombre": "Linterna",
+   "padre": "poli",
+   "hueso": "cadera",
+   "material": {
+    "color": "#1a1b1e",
+    "rugosidad": 0.35,
+    "metal": 0.8,
+    "relieve": "metal",
+    "relieveFuerza": 0.2
+   },
+   "params": {
+    "detalle": 0.002,
+    "formas": [
+     {
+      "forma": "torno",
+      "puntos": [
+       [0, -0.095],
+       [0.0125, -0.095],
+       [0.0135, -0.09],
+       [0.0135, 0.045],
+       [0.019, 0.06],
+       [0.019, 0.088],
+       [0.0165, 0.091],
+       [0.0155, 0.086],
+       [0, 0.084]
+      ],
+      "r": 0.0008
+     },
+     {
+      "op": "surco",
+      "forma": "caja",
+      "tam": [0.2, 0.0012, 0.2],
+      "pos": [0, -0.07, 0],
+      "repetir": {
+       "n": 18,
+       "paso": [0, 0.0056, 0]
+      },
+      "ancho": 0.0011,
+      "hondo": 0.0011
+     },
+     {
+      "op": "pintar",
+      "forma": "cilindro",
+      "radio": 0.0155,
+      "alto": 0.02,
+      "pos": [0, 0.094, 0],
+      "color": "#dfe8ee"
+     }
+    ]
+   }
+  },
+  {
+   "pos": [-0.135, -0.075, -0.12],
+   "rot": [0.06, 0, -0.06],
+   "esc": [1, 1, 1],
+   "id": "baston",
+   "tipo": "escultura",
+   "nombre": "Bastón",
+   "padre": "poli",
+   "hueso": "cadera",
+   "material": {
+    "color": "#111113",
+    "rugosidad": 0.35,
+    "barniz": 0.4
+   },
+   "params": {
+    "detalle": 0.0026,
+    "formas": [
+     {
+      "forma": "capsula",
+      "a": [0, -0.24, 0],
+      "b": [0, 0.2, 0],
+      "r0": 0.0145,
+      "r1": 0.0155
+     },
+     {
+      "op": "surco",
+      "forma": "caja",
+      "tam": [0.2, 0.002, 0.2],
+      "pos": [0, 0.07, 0],
+      "repetir": {
+       "n": 13,
+       "paso": [0, 0.0085, 0]
+      },
+      "ancho": 0.0016,
+      "hondo": 0.0014
+     },
+     {
+      "forma": "aro",
+      "radio": 0.0165,
+      "tubo": 0.0035,
+      "alto": 0.018,
+      "pos": [0, 0.115, 0],
+      "color": "#0a0a0b"
+     }
+    ]
+   }
+  }
+ ]
+}

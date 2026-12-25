@@ -1,6 +1,9 @@
 // Humano con parámetros: cuerpo, cara, pelo y ropa salen de la misma "escultura", así la ropa siempre calza.
 import * as T from 'three'
 import { PI, V, mix, lim, ss, hyp, el, cap, un, cut, geoCampo, pesosDe, esqueleto, piel, rgb, mezcla, suelto } from './campo.js'
+import { caraReal, ojoReal, manoReal, hebras, dado, estirar, crearArrugas, lineaPelo } from './realista.js'
+import { crearPrendas } from './prendas.js'
+import { relieve, uvCaja } from './relieves.js'
 
 const n = (k, et, def, min, max, g, paso = 0.01) => ({ k, et, def, min, max, paso, g })
 const o = (k, et, def, op, g) => ({ k, et, def, op, g })
@@ -13,6 +16,7 @@ export const PARAMS_HUMANO = [
   c('piel', 'Piel', '#d8a184', 'Cara'), n('caraAncho', 'Ancho de cara', 1, 0.8, 1.3, 'Cara'), n('mandibula', 'Mandíbula', 1, 0.6, 1.5, 'Cara'), n('menton', 'Mentón', 1, 0.5, 1.8, 'Cara'), n('nariz', 'Nariz', 1, 0.3, 2.2, 'Cara'), n('narizAncho', 'Ancho de nariz', 1, 0.5, 1.8, 'Cara'),
   n('ojos', 'Tamaño de ojos', 1, 0.7, 1.8, 'Cara'), n('separacion', 'Separación de ojos', 1, 0.8, 1.25, 'Cara'), c('iris', 'Iris', '#5a7f4a', 'Cara'), n('labios', 'Labios', 0.5, 0, 1.4, 'Cara'), n('boca', 'Ancho de boca', 1, 0.6, 1.5, 'Cara'), c('labio', 'Color de labios', '#b5605a', 'Cara'),
   n('sonrisa', 'Sonrisa', 0.25, -0.6, 1, 'Cara'), n('cejas', 'Grosor de cejas', 1, 0, 2.2, 'Cara'), n('ceno', 'Ceño', 0, -1, 1, 'Cara'), n('orejas', 'Orejas', 1, 0.5, 1.8, 'Cara'), n('puntiagudas', 'Orejas en punta', 0, 0, 1, 'Cara'),
+  n('realismo', 'Realismo', 0, 0, 1, 'Cara', 1), n('edad', 'Edad (con realismo)', 0.2, 0, 1, 'Cara'), n('sombraBarba', 'Barba afeitada (con realismo)', 0, 0, 1, 'Cara'),
   o('peinado', 'Peinado', 'corto', ['pelado', 'rapado', 'corto', 'jopo', 'melena', 'largo', 'cola', 'rodete', 'trenzas', 'rulos', 'cresta'], 'Pelo'), c('pelo', 'Color de pelo', '#3a2417', 'Pelo'), n('volumen', 'Volumen', 1, 0.4, 2.2, 'Pelo'), n('largoPelo', 'Largo', 1, 0.4, 2, 'Pelo'), n('mechones', 'Mechones', 1, 0, 2, 'Pelo'),
   o('barba', 'Barba', 'ninguna', ['ninguna', 'corta', 'larga', 'bigote', 'candado'], 'Pelo'),
   o('arriba', 'Arriba', 'remera', ['nada', 'musculosa', 'remera', 'buzo', 'campera', 'armadura', 'vestido', 'tunica'], 'Ropa'), c('cArriba', 'Color de arriba', '#c9d3d8', 'Ropa'), c('cArriba2', 'Detalle de arriba', '#c23b3f', 'Ropa'), o('dibujo', 'Dibujo', 'liso', ['liso', 'rayas', 'puños', 'mitades', 'cuadros'], 'Ropa'),
@@ -20,6 +24,7 @@ export const PARAMS_HUMANO = [
   o('pies', 'Pies', 'zapatillas', ['descalzo', 'zapatillas', 'zapatos', 'botas'], 'Ropa'), c('cPies', 'Color de calzado', '#e8e6e1', 'Ropa'), s('cinto', 'Cinto', false, 'Ropa'), c('cCinto', 'Color del cinto', '#4a2d1b', 'Ropa'),
   o('gorro', 'Sombrero', 'nada', ['nada', 'gorra', 'gorro de lana', 'sombrero', 'casco', 'capucha', 'corona'], 'Ropa'), c('cGorro', 'Color del sombrero', '#a93434', 'Ropa'), s('capa', 'Capa', false, 'Ropa'), c('cCapa', 'Color de capa', '#7a1f2b', 'Ropa'),
   s('guantes', 'Guantes', false, 'Ropa'), c('cGuantes', 'Color de guantes', '#3b2a20', 'Ropa'), s('lentes', 'Lentes', false, 'Ropa'),
+  { k: 'prendas', et: 'Prendas a medida', def: [], json: true, g: 'Prendas' },
   o('pose', 'Pose', 'relajado', ['A', 'T', 'relajado', 'guardia', 'apuntar', 'festejo', 'sentado', 'caminando'], 'Pose'), o('animacion', 'Animación', 'quieto', ['ninguna', 'quieto', 'caminar', 'correr', 'saludar', 'golpear', 'bailar'], 'Pose')
 ]
 export const HUESOS_HUMANO = ['cadera', 'columna', 'pecho', 'cuello', 'cabeza', 'brazoI', 'antebrazoI', 'manoI', 'brazoD', 'antebrazoD', 'manoD', 'musloI', 'piernaI', 'pieI', 'musloD', 'piernaD', 'pieD']
@@ -51,7 +56,7 @@ function paso(f, m, r, b, y, incl) {
 }
 
 export function crearHumano(P, calidad = 1) {
-  const H = 0.0125 * calidad, rG = P.peso, rM = P.musculo
+  const real = P.realismo > 0, H = 0.0125 * calidad, rG = P.peso, rM = P.musculo
   const yc = 0.92 * P.piernas, yh = yc + 0.5, sx = 0.172 * P.hombros, A = 0.38, dir = [Math.sin(A), -Math.cos(A)]
   const cod = [sx + dir[0] * 0.27 * P.brazos, yh - 0.012 + dir[1] * 0.27 * P.brazos], mun = [cod[0] + dir[0] * 0.25 * P.brazos, cod[1] + dir[1] * 0.25 * P.brazos]
   const xc = 0.088 * P.cadera, rod = [xc + 0.008, 0.5 * P.piernas], tob = [xc + 0.012, 0.085], yn = yh + 0.105 * P.cuello, hy = yn + 0.085 * P.cabeza, K = P.cabeza
@@ -95,15 +100,15 @@ export function crearHumano(P, calidad = 1) {
     { h: I['muslo' + L], d: (x, y, z) => cap(x * q, y, z, xc, yc - 0.09, 0, 0.075, rod[0], rod[1], 0, 0.052) }, { h: I['pierna' + L], d: (x, y, z) => cap(x * q, y, z, rod[0], rod[1], 0, 0.05, tob[0], tob[1], -0.01, 0.034) }, { h: I['pie' + L], d: (x, y, z) => cap(x * q, y, z, tob[0], 0.035, -0.01, 0.034, tob[0], 0.03, 0.12, 0.035) })
   const pesos = pesosDe(segs, def.length, 0.02), W = Math.max(mun[0] + 0.1, 0.32 + 0.1 * rG), Z = 0.2 + 0.14 * rG
   const cuerpo = (f, nombre, mat, y0, y1, opt = {}) => piel(geoCampo(f, (opt.h || 1) * H, [-(opt.W || W), y0, -(opt.Z || Z)], [opt.W || W, y1, opt.Z || Z], { pesos, color: opt.color }), mat, E, nombre)
-  const mPiel = suelto(P.piel, 0.62)
-  cuerpo(fCuerpo, 'cuerpo', mPiel, -0.03, hy + 0.02)
+  const mPiel = suelto(P.piel, 0.62), deCerca = (tipo, fuerza, o) => new T.MeshStandardMaterial({ normalMap: relieve(tipo), normalScale: new T.Vector2(fuerza, fuerza), ...o })
+  const mPielR = real && deCerca('piel', 0.26, { color: '#fff', vertexColors: true, roughness: 0.52 })
   // manos: se modelan aparte, más finas, y quedan pegadas a su hueso
   const fM = (x, y, z) => {
     let d = el(x, y, z, 0, -0.045, 0.002, 0.0175, 0.048, 0.036); d = un(d, cap(x, y, z, 0, 0.012, 0, 0.026, 0, -0.02, 0, 0.021), 0.025)
     for (let i = 0; i < 4; i++) { const q = (i - 1.5) * 0.0192, l = [0.058, 0.066, 0.062, 0.048][i]; d = un(d, cap(x, y, z, 0, -0.078, q, 0.0093, -0.007, -0.082 - l * 0.55, q * 1.05, 0.0088), 0.007); d = un(d, cap(x, y, z, -0.007, -0.082 - l * 0.55, q * 1.05, 0.0088, -0.019, -0.082 - l, q * 1.05, 0.0078), 0.004) }
     return un(d, cap(x, y, z, 0.0, -0.025, 0.026, 0.013, -0.01, -0.082, 0.056, 0.0092), 0.014)
   }
-  const gMano = geoCampo(fM, 0.0045 * calidad, [-0.05, -0.18, -0.06], [0.04, 0.05, 0.085]), mMano = P.guantes ? suelto(P.cGuantes, 0.85) : mPiel
+  const mR = real && manoReal(P), gMano = real ? uvCaja(geoCampo(mR.f, 0.0027 * calidad, [-0.075, -0.19, -0.06], [0.04, 0.045, 0.085], { color: P.guantes ? () => rgb(P.cGuantes) : mR.color }), P.guantes ? 0.03 : 0.04) : geoCampo(fM, 0.0045 * calidad, [-0.05, -0.18, -0.06], [0.04, 0.05, 0.085]), mMano = real ? (P.guantes ? deCerca('cuero', 0.6, { color: '#fff', vertexColors: true, roughness: 0.6 }) : mPielR) : P.guantes ? suelto(P.cGuantes, 0.85) : mPiel
   for (const [L, q] of [['I', 1], ['D', -1]]) {
     const g = new T.Group(); g.name = 'malla mano ' + L; g.rotation.z = q * A; g.scale.set(P.manos * q, P.manos, P.manos)
     const m = new T.Mesh(gMano, mMano); m.castShadow = m.receiveShadow = true; g.add(m); E.B['mano' + L].add(g)
@@ -140,26 +145,36 @@ export function crearHumano(P, calidad = 1) {
     const rl = 0.0055 + 0.0055 * P.labios, L = ss(rl * 1.25, rl * 0.85, Math.abs(y - (m - 0.0005)) / Math.max(0.15, 1 - (a / (bw + 0.001)) ** 2)) * ss(bw + 0.001, bw - 0.002, a) * ss(0.06, 0.07, z)
     k = mezcla(k, cL, L * 0.85); return mezcla(k, [0.09, 0.03, 0.03], 0.75 * Math.exp(-(((y - m) / 0.0016) ** 2)) * ss(bw + 0.002, bw - 0.002, a) * ss(0.06, 0.07, z))
   }
+  const cR2 = real && caraReal(P, craneo), fCara = real ? cR2.f : fC
   const fija = (geo, mat, nombre, padre = cab) => { const m = new T.Mesh(geo, mat); m.name = nombre; m.castShadow = m.receiveShadow = true; padre.add(m); return m }
-  fija(geoCampo(fC, 0.0031 * calidad, [-0.125, -0.115, -0.115], [0.125, 0.14, 0.14], { color: colorCara }), suelto('#fff', 0.58, 0, { vertexColors: true }), 'cara')
-  // ojos con el iris pintado por vértice (así viajan en el GLB sin texturas)
+  if (real) {
+    const mx = estirar(0, 0.045, 14), my = estirar(-0.015, 0.07, 14), mz = estirar(0.11, 0.075, 9)
+    fija(uvCaja(geoCampo(fCara, 0.0023 * calidad, [-0.1, -0.115, -0.06], [0.1, 0.115, 0.135], { color: cR2.color, mapa: [mx, my, mz], freno: 2.4 }), 0.04), mPielR, 'cara')
+    const go = ojoReal(cR2.eS, P.iris), mo = new T.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.02 }); for (const q of [1, -1]) { const e = fija(go, mo, q > 0 ? 'ojoI' : 'ojoD'); e.position.set(q * cR2.eX, cR2.eY, cR2.eZ); e.rotation.y = q * 0.03; e.castShadow = false }
+  } else fija(geoCampo(fC, 0.0031 * calidad, [-0.125, -0.115, -0.115], [0.125, 0.14, 0.14], { color: colorCara }), suelto('#fff', 0.58, 0, { vertexColors: true }), 'cara')
+  if (!real) // ojos con el iris pintado por vértice (así viajan en el GLB sin texturas)
   { const g = new T.SphereGeometry(eS, 40, 48); g.rotateX(PI / 2); const p = g.attributes.position, k = [], ir = rgb(P.iris), osc = mezcla(ir, [0, 0, 0], 0.65)
     for (let i = 0; i < p.count; i++) { const r = hyp(p.getX(i), p.getY(i)) / eS, f = p.getZ(i) > 0; let q = [0.86, 0.84, 0.82]; if (f && r < 0.52) q = r < 0.22 ? [0.004, 0.004, 0.005] : r > 0.45 ? osc : mezcla(ir, osc, ss(0.05, -0.45, p.getY(i) / eS) * 0 + ss(0.0, 0.4, p.getY(i) / eS)); const sh = mix(1, 0.6, ss(0.05, 0.5, p.getY(i) / eS)); k.push(q[0] * sh, q[1] * sh, q[2] * sh) }
     g.setAttribute('color', new T.Float32BufferAttribute(k, 3)); const mo = new T.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.03 })
     for (const q of [1, -1]) { const e = fija(g, mo, q > 0 ? 'ojoI' : 'ojoD'); e.position.set(q * eX, eY, eZ); e.castShadow = false } }
-  const mPelo = suelto(P.pelo, 0.72)
+  const mPelo = real ? deCerca('pelo', 0.9, { color: P.pelo, roughness: 0.85 }) : suelto(P.pelo, 0.72)
   const frente = (x, y) => { let z = 0.15; for (let i = 0; i < 40; i++) z -= fC(x, y, z) * 0.8; return z }
-  if (P.cejas > 0.05) for (const q of [1, -1]) { const pts = []; for (let i = 0; i <= 6; i++) { const t = i / 6, a = mix(0.011, 0.052, t) * mix(1, P.separacion, 0.6), y = 0.0365 + 0.006 * (P.ojos - 1) + 0.0055 * Math.sin(t * 2.3) - 0.006 * t - P.ceno * 0.0085 * (0.5 - t) * 1.6; pts.push(V(q * a, y, frente(a, y) + 0.0002)) } const g = new T.TubeGeometry(new T.CatmullRomCurve3(pts), 22, 0.0026 * P.cejas, 8); const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const t = Math.floor(i / 9) / 22, k = mix(1, 0.35, t * t), c0 = new T.CatmullRomCurve3(pts).getPoint(t); p.setXYZ(i, mix(c0.x, p.getX(i), k), mix(c0.y, p.getY(i), k * 1.35), mix(c0.z, p.getZ(i), k)) } g.computeVertexNormals(); fija(g, mPelo, 'ceja' + (q > 0 ? 'I' : 'D')) }
+  if (real) {
+    const az = dado(7), L = [], fr = (x, y) => { let z = 0.15; for (let i = 0; i < 60; i++) z -= fCara(x, y, z) * 0.75; return z }, den = 1 / Math.max(1, calidad)
+    if (P.cejas > 0.05) for (const q of [1, -1]) for (let i = 0; i < 330 * den; i++) { const t = az() ** 0.9, an = 0.0036 * P.cejas * Math.pow(Math.sin(PI * mix(0.13, 0.97, t)), 0.7), v = (az() * 2 - 1), a = mix(0.0105, 0.053, t) * mix(1, P.separacion, 0.6), y = 0.0315 + 0.0062 * Math.sin(t * 2.35) - 0.0042 * t * t - P.ceno * 0.007 * (0.5 - t) + v * an, z = fr(q * a, y); L.push({ p: [q * a, y, z - 0.0003], d: [q * mix(0.35, 1, ss(0, 0.35, t)), mix(1.1, 0.12, ss(0, 0.45, t)) - v * 0.35, 0.22 - 0.5 * t], caida: [q * 0.3, -0.35, -0.35 - 0.3 * t], l: mix(0.0062, 0.0085, az()) * mix(1, 0.75, t), r: 0.00023 * mix(0.8, 1.25, az()) * Math.max(1, calidad) }) }
+    for (const q of [1, -1]) for (const arr of [1, 0]) for (let i = 0; i < (arr ? 85 : 45) * den; i++) { const ex = mix(-0.86, 0.95, az()), a = cR2.eX + ex * cR2.eS * 1.16, w = Math.pow(1 - ex * ex, arr ? 0.72 : 0.85), y = cR2.eY + ex * 0.00096 + (arr ? cR2.eS * (0.35 - 0.12 * Math.max(0, P.ceno)) : -cR2.eS * 0.41) * w, z = cR2.eZ + Math.sqrt(Math.max(0, (cR2.eS * 1.15) ** 2 - (a - cR2.eX) ** 2 - (y - cR2.eY) ** 2)); L.push({ p: [q * a, y, z], d: [q * ex * 0.6, arr ? 0.05 : -0.35, 1], caida: [q * ex * 0.4, arr ? 1.3 : -0.6, -0.4], l: (arr ? 0.0062 : 0.0034) * mix(0.75, 1.1, az()), r: 0.00017 * Math.max(1, calidad) }) }
+    if (L.length) fija(hebras(L), new T.MeshStandardMaterial({ color: new T.Color(P.pelo).multiplyScalar(0.8), roughness: 0.6 }), 'cejas y pestañas').castShadow = false
+  } else if (P.cejas > 0.05) for (const q of [1, -1]) { const pts = []; for (let i = 0; i <= 6; i++) { const t = i / 6, a = mix(0.011, 0.052, t) * mix(1, P.separacion, 0.6), y = 0.0365 + 0.006 * (P.ojos - 1) + 0.0055 * Math.sin(t * 2.3) - 0.006 * t - P.ceno * 0.0085 * (0.5 - t) * 1.6; pts.push(V(q * a, y, frente(a, y) + 0.0002)) } const g = new T.TubeGeometry(new T.CatmullRomCurve3(pts), 22, 0.0026 * P.cejas, 8); const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const t = Math.floor(i / 9) / 22, k = mix(1, 0.35, t * t), c0 = new T.CatmullRomCurve3(pts).getPoint(t); p.setXYZ(i, mix(c0.x, p.getX(i), k), mix(c0.y, p.getY(i), k * 1.35), mix(c0.z, p.getZ(i), k)) } g.computeVertexNormals(); fija(g, mPelo, 'ceja' + (q > 0 ? 'I' : 'D')) }
 
   /* ---- pelo ---- */
-  const linea = (a, z) => { const fr = 0.091 - 1.6 * a * a; let l = mix(-0.012, fr, ss(0.022, 0.05, z)); l = mix(0.036, l, ss(0.004, 0.016, z)); return mix(-0.05, l, ss(-0.036, -0.02, z)) }
+  const linea = real ? lineaPelo : (a, z) => { const fr = 0.091 - 1.6 * a * a; let l = mix(-0.012, fr, ss(0.022, 0.05, z)); l = mix(0.036, l, ss(0.004, 0.016, z)); return mix(-0.05, l, ss(-0.036, -0.02, z)) }
   const vol = P.volumen, lar = P.largoPelo, peine = (x, y, z, f = 1) => P.mechones * 0.0022 * f * (Math.sin(Math.atan2(x, z + 0.02) * 34 + y * 30) * 0.6 + Math.sin(x * 210 + z * 60) * 0.5)
   const gorroY = { gorra: 0.05, 'gorro de lana': 0.036, sombrero: 0.055, casco: -0.2, capucha: -0.2 }[P.gorro]
   const casq = (x, y, z, e) => Math.max(craneo(x, y, z) - e, (linea(Math.abs(x), z) - y) * 0.75), pei = P.peinado
   if (pei !== 'pelado') {
     const f = (x, y, z) => {
       const a = Math.abs(x); let d
-      if (pei === 'rapado') d = casq(x, y, z, 0.0035)
+      if (pei === 'rapado') d = casq(x, y, z, real ? -0.0014 + 0.0058 * ss(0.0, 0.035, y - lineaPelo(a, z)) : 0.0035)
       else if (pei === 'cresta') { d = casq(x, y, z, 0.0025); d = un(d, Math.max(craneo(x, y, z) - 0.05 * vol * (0.75 + 0.25 * Math.sin(z * 120)), a - 0.013, 0.045 - y + Math.max(0, -z) * 0.75) * 0.8, 0.008) }
       else if (pei === 'rulos') { const b = 0.028 * vol + 0.05 * (lar - 0.6) * 0.6; d = casq(x, y, z, b) - 0.0055 * (Math.sin(x * 190) * Math.sin(y * 190 + 1) * Math.sin(z * 190 + 2)) * (0.5 + P.mechones * 0.7) }
       else {
@@ -174,7 +189,14 @@ export function crearHumano(P, calidad = 1) {
       return gorroY !== undefined ? Math.max(d, Math.min(craneo(x, y, z) - 0.006, y - gorroY)) : d
     }
     const b = { largo: -0.24 * lar, melena: -0.13 * lar, cola: -0.19 * lar, trenzas: -0.22 * lar }[pei] || -0.075
-    if (P.gorro !== 'casco' || ['largo', 'cola', 'trenzas', 'melena'].includes(pei)) fija(geoCampo(f, 0.0042 * calidad, [-0.17 * Math.max(1, vol * 0.8), Math.min(b, -0.075), -0.2], [0.17 * Math.max(1, vol * 0.8), 0.21 + 0.04 * vol, 0.15]), mPelo, 'pelo')
+    if (P.gorro !== 'casco' || ['largo', 'cola', 'trenzas', 'melena'].includes(pei)) {
+      const g = geoCampo(f, 0.0042 * calidad, [-0.17 * Math.max(1, vol * 0.8), Math.min(b, -0.075), -0.2], [0.17 * Math.max(1, vol * 0.8), 0.21 + 0.04 * vol, 0.15]); fija(real ? uvCaja(g, 0.05) : g, mPelo, 'pelo')
+      if (real) { // hebras sueltas sobre el volumen, peinadas hacia abajo y atrás
+        const az = dado(11), p = g.attributes.position, n = g.attributes.normal, L = [], corto = pei === 'rapado', cu = (corto ? 3600 : 4600) / Math.max(1, calidad) ** 2, vis = gorroY === undefined ? 9 : gorroY + 0.01
+        for (let i = 0; i < cu; i++) { const v = Math.floor(az() * p.count), x = p.getX(v), y = p.getY(v), z = p.getZ(v), N = [n.getX(v), n.getY(v), n.getZ(v)]; if (y > vis || craneo(x, y, z) < 0.0006) continue; const l = corto ? 0.0055 : 0.017; L.push({ p: [x - N[0] * 0.0015, y - N[1] * 0.0015, z - N[2] * 0.0015], d: [N[0] * 0.55 + (az() - 0.5) * 0.35, N[1] * 0.4 - 0.75, N[2] * 0.55 - (y > 0.09 ? -0.5 : 0.35) + (az() - 0.5) * 0.3], caida: [-N[0] * 0.5, -0.3, -N[2] * 0.5], l: l * mix(0.7, 1.2, az()), r: (corto ? 0.00028 : 0.0004) * Math.max(1, calidad) }) }
+        fija(hebras(L, 2), new T.MeshStandardMaterial({ color: P.pelo, roughness: 0.75 }), 'hebras').castShadow = false
+      }
+    }
   }
   if (P.barba !== 'ninguna') {
     const f = (x, y, z) => {
@@ -187,6 +209,20 @@ export function crearHumano(P, calidad = 1) {
     }
     fija(geoCampo(f, 0.0035 * calidad, [-0.1, -0.21, -0.02], [0.1, 0.0, 0.12]), mPelo, 'barba')
   }
+
+  // prendas a medida: ropa y equipo hechos con formas, apoyados sobre el cuerpo
+  const hayPrendas = P.prendas?.length > 0, fz = hayPrendas && crearPrendas(P.prendas, {
+    zonas: { torso: [fT, [-sx - 0.1, yc - 0.15, -0.25], [sx + 0.1, hy, 0.25]], brazos: [(x, y, z) => fB(Math.abs(x), y, z), [-mun[0] - 0.05, mun[1] - 0.05, -0.1], [mun[0] + 0.05, yh + 0.06, 0.1]], piernas: [(x, y, z) => fP(Math.abs(x), y, z), [-xc - 0.12, 0, -0.15], [xc + 0.12, yc + 0.08, 0.15]], pies: [(x, y, z) => fPie(Math.abs(x), y, z), [-tob[0] - 0.07, -0.01, -0.09], [tob[0] + 0.07, 0.14, 0.18]],
+      craneo: [(x, y, z) => craneo(x / K, (y - hy) / K, z / K) * K, [-0.1 * K, hy - 0.1 * K, -0.12 * K], [0.1 * K, hy + 0.14 * K, 0.1 * K]], cara: [(x, y, z) => fCara(x / K, (y - hy) / K, z / K) * K, [-0.1 * K, hy - 0.11 * K, -0.12 * K], [0.1 * K, hy + 0.14 * K, 0.12 * K]] },
+    marco: (o, lado) => { const M = new T.Matrix4(), q = lado < 0 ? -1 : 1; if (o === 'cabeza') M.makeTranslation(0, hy, 0).scale(V(K, K, K)); else if (o) { const m = /[ID]$/.exec(o), n = m ? o : E.pos[o] ? o : o + 'I', p = E.pos[n], br = /^(brazo|antebrazo|mano)/.test(o), dd = m && m[0] === 'D' ? -1 : 1; if (!p) throw new Error(`No existe el hueso "${o}"`); if (br) M.makeRotationZ(dd * A); M.setPosition(...p) } return lado < 0 ? new T.Matrix4().makeScale(q, 1, 1).multiply(M) : M },
+    hueso: (o, lado) => I[o] === undefined ? I[o + (lado < 0 ? 'D' : 'I')] : lado < 0 && /I$/.test(o) ? I[o.slice(0, -1) + 'D'] : I[o], pesos, arrugas: crearArrugas({ sx, yh, yc, cod, mun, xc, rod, tob, dir })
+  }, calidad)
+  const mCuerpo = cuerpo(fCuerpo, 'cuerpo', real ? mPielR : mPiel, -0.03, hy + 0.02, real ? { h: 0.6, color: () => { const q = rgb(P.piel); return [q[0] * 0.93, q[1] * 0.86, q[2] * 0.84] } } : {})
+  if (fz) {
+    if (fz.tapa) { const g = mCuerpo.geometry, p = g.attributes.position, t = Uint8Array.from({ length: p.count }, (_, i) => (fz.tapa(p.getX(i), p.getY(i), p.getZ(i)) < -0.002 ? 1 : 0)), J = []; for (let i = 0; i < g.index.count; i += 3) { const a = g.index.getX(i), b = g.index.getX(i + 1), d = g.index.getX(i + 2); if (!(t[a] && t[b] && t[d])) J.push(a, b, d) } g.setIndex(J) }
+    for (const q of fz.mallas) piel(q.g, q.m, E, q.n)
+  }
+  if (real) mCuerpo.geometry = uvCaja(mCuerpo.geometry, 0.04)
 
   /* ---- ropa: el mismo cuerpo, un poco más grande y recortado ---- */
   const hol = P.holgura, pr = (x, y, a, d) => (x - a[0]) * d[0] + (y - a[1]) * d[1]
@@ -252,6 +288,6 @@ export function crearHumano(P, calidad = 1) {
   if (P.lentes) { const m = suelto('#15161a', 0.3, 0.3), v = new T.MeshPhysicalMaterial({ color: '#141a22', roughness: 0.05, transparent: true, opacity: 0.6 }), z = frente(eX, eY) + 0.007; for (const q of [1, -1]) { const g = fija(new T.TorusGeometry(0.0215, 0.0022, 8, 32), m, 'aro'); g.position.set(q * eX, eY, z); const d = fija(new T.CircleGeometry(0.021, 28), v, 'vidrio'); d.position.set(q * eX, eY, z); const p = fija(new T.TubeGeometry(new T.CatmullRomCurve3([V(q * (eX + 0.02), eY + 0.004, z), V(q * 0.073 * cA, eY + 0.006, 0.05), V(q * 0.08, eY + 0.004, -0.006)]), 12, 0.0018, 6), m, 'patilla'); p.castShadow = true } const p = fija(new T.CapsuleGeometry(0.0018, Math.max(0.002, 2 * eX - 0.043), 4, 8), m, 'puente'); p.rotation.z = PI / 2; p.position.set(0, eY + 0.003, z + 0.002) }
 
   E.raiz.scale.setScalar(P.altura / (hy + 0.131 * K))
-  return { ...E, poses: POSES, anims: ANIM_HUMANO, escalaY: 1 }
+  return { ...E, poses: POSES, anims: ANIM_HUMANO, escalaY: 1, lista: fz && fz.lista }
 }
 const cono = (x, y, z, y0, y1, r0, r1, kz) => { const t = lim((y0 - y) / (y0 - y1)); return Math.max((hyp(x, z / kz) - mix(r0, r1, Math.pow(t, 0.8))) * 0.8, y1 - y, y - y0) }

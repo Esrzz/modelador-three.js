@@ -2,6 +2,7 @@
 import * as T from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { mix, lim } from './campo.js'
+import { relieve } from './relieves.js'
 const n = (k, et, def, min, max, paso = 0.01, g = 'Forma') => ({ k, et, def, min, max, paso, g })
 const DEF = [n('torsion', 'Torsión (°)', 0, -720, 720, 1, 'Deformar'), n('ahusar', 'Ahusar', 0, -1, 1, 0.01, 'Deformar'), n('doblar', 'Doblar (°)', 0, -270, 270, 1, 'Deformar'), n('inflar', 'Inflar', 0, -1, 1, 0.01, 'Deformar'), n('ruido', 'Irregular', 0, 0, 1, 0.01, 'Deformar'), n('ruidoT', 'Grano', 3, 0.5, 20, 0.1, 'Deformar'), { k: 'facetas', et: 'Facetado (low poly)', def: false, si: true, g: 'Deformar' }]
 const sg = (d = 24, k = 'seg', et = 'Lados') => n(k, et, d, 3, 96, 1)
@@ -67,8 +68,8 @@ export function textura(m) {
   }
   const q = t.clone(); q.userData = t.userData; q.repeat.set(m.repetir ?? 1, m.repetir ?? 1); q.needsUpdate = true; t.userData.lista?.then(() => { q.needsUpdate = true }); return q
 }
-export const MATERIAL = { color: '#c9ccd0', rugosidad: 0.7, metal: 0, emision: 0, opacidad: 1, textura: 'ninguna', repetir: 1, barniz: 0, dobleCara: false }
+export const MATERIAL = { color: '#c9ccd0', rugosidad: 0.7, metal: 0, emision: 0, opacidad: 1, textura: 'ninguna', repetir: 1, barniz: 0, dobleCara: false, relieve: 'ninguno', relieveFuerza: 0.6 }
 export function crearMaterial(m = {}, vc = false) {
-  m = { ...MATERIAL, ...m }; const t = textura(m)
-  return new T.MeshPhysicalMaterial({ color: m.color, roughness: m.rugosidad, metalness: m.metal, emissive: m.emision > 0 ? m.color : '#000', emissiveIntensity: m.emision, opacity: m.opacidad, transparent: m.opacidad < 1, map: t, bumpMap: t && m.textura !== 'imagen' ? t : null, bumpScale: 1.2, clearcoat: m.barniz, side: m.dobleCara ? T.DoubleSide : T.FrontSide, vertexColors: vc })
+  m = { ...MATERIAL, ...m }; const t = textura(m), nm = relieve(m.relieve)?.clone(); if (nm) { const k = 8 * (m.repetir ?? 1); nm.repeat.set(k, k); nm.needsUpdate = true }
+  return new T.MeshPhysicalMaterial({ color: m.color, roughness: m.rugosidad, metalness: m.metal, emissive: m.emision > 0 ? m.color : '#000', emissiveIntensity: m.emision, opacity: m.opacidad, transparent: m.opacidad < 1, map: t, normalMap: nm || null, normalScale: new T.Vector2(m.relieveFuerza, m.relieveFuerza), bumpMap: t && !nm && m.textura !== 'imagen' ? t : null, bumpScale: 1.2, clearcoat: m.barniz, side: m.dobleCara ? T.DoubleSide : T.FrontSide, vertexColors: vc })
 }

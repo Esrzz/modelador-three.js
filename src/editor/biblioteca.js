@@ -1,6 +1,7 @@
 // Modelos base. Cada uno es una lista de partes; "padre" apunta al id de otra parte de la lista.
 import { CRIATURAS } from './criaturas.js'
 import { FORMAS } from '../nucleo/formas.js'
+import policia from '../../ejemplos/policia.modelo.json'
 const uno = (tipo, nombre, params = {}, extra = {}) => () => [{ id: 'a', tipo, nombre, params, ...extra }]
 const H = (nombre, p) => uno('humano', nombre, p), Q = (nombre, p) => uno('cuadrupedo', nombre, p)
 /** Arma un grupo con piezas: [tipo, nombre, params, pos, material, rot, esc] */
@@ -16,6 +17,7 @@ export const BIBLIOTECA = {
     Niña: H('Niña', { altura: 1.15, cabeza: 1.52, piernas: 0.82, hombros: 0.86, musculo: 0, ojos: 1.35, nariz: 0.5, mandibula: 0.75, menton: 0.7, peinado: 'trenzas', pelo: '#2a1a12', arriba: 'vestido', cArriba: '#d8607a', abajo: 'nada', sonrisa: 0.7, cejas: 0.7 }),
     Abuelo: H('Abuelo', { altura: 1.68, peso: 0.45, musculo: 0, pelo: '#d9d6cf', peinado: 'corto', barba: 'bigote', lentes: true, arriba: 'campera', cArriba: '#6b7355', cAbajo: '#5c5146', pies: 'zapatos', cPies: '#3a2418', nariz: 1.4, orejas: 1.25 }),
     Caballero: H('Caballero', { musculo: 0.6, hombros: 1.1, arriba: 'armadura', cArriba: '#c4ccd2', gorro: 'casco', cGorro: '#aeb8c0', capa: true, pies: 'botas', cPies: '#5a6168', guantes: true, cGuantes: '#6b737a', cinto: true, cAbajo: '#3c3f47', barba: 'corta', pose: 'guardia', animacion: 'ninguna' }),
+    Policía: () => policia.partes,
     Mago: H('Mago', { arriba: 'tunica', cArriba: '#3b3a7a', cArriba2: '#e3b64c', dibujo: 'puños', barba: 'larga', pelo: '#dcd8cf', peinado: 'largo', gorro: 'capucha', cGorro: '#3b3a7a', cinto: true, abajo: 'nada', pies: 'botas', cPies: '#40291c' }),
     Elfa: H('Elfa', { ...mujer, puntiagudas: 1, pelo: '#e6d9a8', peinado: 'largo', largoPelo: 1.3, iris: '#4f9fb5', arriba: 'musculosa', cArriba: '#4d6b3c', abajo: 'pollera', cAbajo: '#6d4d2f', pies: 'botas', cPies: '#5b3b22', capa: true, cCapa: '#35502f', cinto: true }),
     Caricatura: H('Caricatura', { altura: 1.3, cabeza: 2.1, piernas: 0.65, brazos: 0.85, manos: 1.5, hombros: 0.85, ojos: 1.55, nariz: 0.8, peinado: 'rulos', pelo: '#c4541d', cArriba: '#2f7fb8', abajo: 'pantalon', holgura: 1.5, sonrisa: 0.9 })
@@ -44,6 +46,6 @@ export const BIBLIOTECA = {
     Mesa: armar('Mesa', [['caja', 'Tapa', { x: 1.4, y: 0.06, z: 0.8, redondeo: 0.02 }, [0, 0.74, 0], madera], ...[[-0.6, -0.3], [0.6, -0.3], [-0.6, 0.3], [0.6, 0.3]].map(([x, z], i) => ['cilindro', 'Pata ' + (i + 1), { r1: 0.035, r2: 0.022, y: 0.72 }, [x, 0.36, z], madera])]),
     Silla: armar('Silla', [['caja', 'Asiento', { x: 0.44, y: 0.05, z: 0.44, redondeo: 0.02 }, [0, 0.45, 0], madera], ['caja', 'Respaldo', { x: 0.44, y: 0.45, z: 0.035, redondeo: 0.015, doblar: 0 }, [0, 0.72, -0.2], madera, [-0.1, 0, 0]], ...[[-0.18, -0.18], [0.18, -0.18], [-0.18, 0.18], [0.18, 0.18]].map(([x, z], i) => ['cilindro', 'Pata ' + (i + 1), { r1: 0.022, r2: 0.016, y: 0.44 }, [x, 0.22, z], madera])])
   },
-  Formas: Object.fromEntries(Object.entries(FORMAS).map(([k, f]) => [f.et, uno(k, f.et, {}, { pos: [0, ['torno', 'plano', 'tubo'].includes(k) ? 0 : 0.5, 0] })])),
+  Formas: { Escultura: uno('escultura', 'Escultura', {}, { pos: [0, 0.15, 0] }), ...Object.fromEntries(Object.entries(FORMAS).map(([k, f]) => [f.et, uno(k, f.et, {}, { pos: [0, ['torno', 'plano', 'tubo'].includes(k) ? 0 : 0.5, 0] })])) },
   Ayudas: { 'Punto marcado': uno('punto', 'punto'), 'Grupo vacío': uno('grupo', 'Grupo') }
 }

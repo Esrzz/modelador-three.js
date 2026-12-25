@@ -12,10 +12,11 @@ npm run build    # deja todo en dist/index.html, un solo archivo que se abre con
 
 ## Qué trae
 
-- **Personas**: hombre, mujer, niño, niña, abuelo, caballero, mago, elfa y caricatura. Cuerpo, cara, 11 peinados, barbas, ropa, calzado, sombreros, capa, poses y 6 animaciones.
+- **Personas**: policía, hombre, mujer, niño, niña, abuelo, caballero, mago, elfa y caricatura. Cuerpo, cara, 11 peinados, barbas, ropa, calzado, sombreros, capa, poses y 6 animaciones.
 - **Animales**: perros, gatos, lobo, zorro, oso y conejo. Todos salen del mismo modelo con otros valores.
 - **Criaturas**: araña, dragón, raptor, slime, fantasma, pulpo, tiburón, serpiente, murciélago y pajarito. Son listas de piezas de arcilla: se pueden modificar arrastrando sus puntas, o armar un bicho nuevo desde cero. Cada pieza es también un hueso y se mueve según su rol.
 - **Objetos**: auto, espada, hacha, escudo, antorcha, cofre, barril, árbol, pino, roca, casa, farol, mesa y silla.
+- **Escultura y prendas**: objetos, ropa y equipo hechos con formas que se suman, restan y tallan, con costuras, pliegues, relieves de tela, cuero o piel y dibujos SVG. Están pensadas para que las escriba una IA.
 - **Formas**: caja, esfera, cilindro, cono, cápsula, aro, estrella, torno, tubo y terreno, con torsión, ahusado, doblado y más.
 - **Desde una imagen**: inflar, recortar, tornear, cubitos o relieve. También sirve de referencia para calcar.
 - **Esculpir** con 11 pinceles. "Agregar detalle" suma puntos solo donde pasás el pincel.
@@ -43,6 +44,32 @@ npm run build    # deja todo en dist/index.html, un solo archivo que se abre con
 | Ctrl+D, Supr | Duplicar, borrar |
 | Alt + clic | Elegir una pieza suelta dentro de un grupo |
 
+## Usarlo con una IA
+
+Una IA no hace clics: escribe el `.modelo.json` y usa comandos para saber qué puede poner, revisar errores y mirar el resultado. Necesita Chrome o Edge instalado.
+
+```bash
+npm run ia -- catalogo                    # qué tipos hay; "catalogo prendas", "catalogo formas"...
+npm run ia -- validar modelo.modelo.json  # errores y avisos, con sugerencias
+npm run ia -- captura modelo.modelo.json --zona todo,cabeza --vistas frente,costado
+npm run ia -- info modelo.modelo.json     # medidas, triángulos, huesos
+npm run ia -- glb modelo.modelo.json
+```
+
+`ejemplos/policia.modelo.json` muestra casi todo. Se genera con `node herramientas/policia.mjs`.
+
+## Simplificar
+
+Las figuras se calculan sobre una grilla. "Simplificar" agranda el cuadradito: con 2, cada triángulo mide el doble de lado y hacen falta unas cuatro veces menos. El tamaño, los huesos y las animaciones no cambian; se pierden costuras y pliegues finos.
+
+| Policía | Triángulos | Para |
+|---|---|---|
+| 1 | unos 620 mil | Primer plano, menú, protagonista |
+| 2 | unos 170 mil | Personaje cercano |
+| 3 | unos 90 mil | Personajes a media distancia |
+
+En el editor está en "Peso para el juego". Desde el juego, sin tocar el archivo: `crearModelo(json, { calidad: 2 })`.
+
 ## Llevarlo a un juego
 
 1. Copiá la carpeta `src/nucleo/` al juego. Solo necesita `three`.
@@ -69,7 +96,7 @@ m.actualizar(dt)
 | `m.actualizar(dt)` | Avanza las animaciones; `dt` en segundos |
 | `m.liberar()` | Saca el modelo y libera la memoria |
 
-Construir una persona tarda unas décimas de segundo: hacelo en la pantalla de carga, no en medio de la partida.
+Construir una persona común tarda cerca de un segundo; una con realismo y muchas prendas, como el policía, unos diez. Hacelo en la pantalla de carga, no en medio de la partida.
 
 ## Límites
 
